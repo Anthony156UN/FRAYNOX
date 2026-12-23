@@ -141,7 +141,9 @@ html:not(.js) .work{display:grid;grid-template-columns:40% 1fr;gap:4%;margin:40p
 .sketch b{background:#c3aaff26;border-radius:1cqw}.sketch b:nth-child(2){grid-area:1/2/4/3}.sketch b:last-child{width:60%;border-radius:5cqw}
 .model{opacity:var(--build);clip-path:inset(0 calc((1 - var(--build))*100%) 0 0)}
 .pocket{width:27%;aspect-ratio:.49;bottom:8%;right:1%;border:.9cqw solid #766680;border-radius:4cqw;opacity:var(--final);transform:translateY(calc((1 - var(--final))*18%)) rotate(7deg)}
-.mascot{display:grid;place-items:center;background:radial-gradient(ellipse,#7434be52,transparent 67%)}.mascot img{width:77%;max-width:400px}
+.mascot{display:grid;place-items:center;background:radial-gradient(ellipse,#7434be52,transparent 67%)}/* Corrige la imagen de mascota legada cuyo archivo tiene fondo negro incrustado.
+   Se conserva su identidad; la versión transparente es la solución definitiva. */
+.mascot img{width:77%;max-width:400px;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 61% 67% at 52% 55%,#000 65%,transparent 97%);mask-image:radial-gradient(ellipse 61% 67% at 52% 55%,#000 65%,transparent 97%)}
 .signature{display:block;font:italic 2.5rem Georgia,serif;color:#d6b6ff;margin-top:32px;letter-spacing:-.06em}
 .faq{border-top:1px solid var(--line)}
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
