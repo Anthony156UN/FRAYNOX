@@ -91,8 +91,9 @@ function channels(msg){
  const value=encodeURIComponent(msg),subject=encodeURIComponent('Consulta FRAYNOX'+(service.value?' | '+service.value:''));
  return [wa+value,'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(mail)+'&su='+subject+'&body='+value,'mailto:'+mail+'?subject='+subject+'&body='+value];
 }
+let selectedPlan='';
 function draft(long){
- return ['Hola, FRAYNOX. Quisiera '+(service.value?'consultar sobre '+service.value:'cotizar un proyecto para mi negocio')+'.',mode.value?'Modalidad: '+mode.value+'.':'',long?details.value.trim():''].filter(Boolean).join('\n');
+ return ['Hola, FRAYNOX. Quisiera '+(service.value?'consultar sobre '+service.value:'cotizar un proyecto para mi negocio')+'.',mode.value?'Modalidad: '+mode.value+'.':'',selectedPlan?'Plan de interés: '+selectedPlan+'.':'',long?details.value.trim():''].filter(Boolean).join('\n');
 }
 function direct(){
  const [w,g,m]=channels(draft(false));
@@ -103,12 +104,13 @@ service.onchange=mode.onchange=direct;
 const params=new URLSearchParams(location.search),svc=params.get('servicio');
 if(Array.from(service.options).some(o=>o.value===svc))service.value=svc;
 direct();
-function changeSelection(s,m){
+function changeSelection(s,m,plan){
+ if(plan!==undefined)selectedPlan=plan;
  if(s!==undefined)service.value=s;
  if(m!==undefined)mode.value=m;
  direct();
 }
-all('[data-service]').forEach(a=>a.addEventListener('click',()=>changeSelection(a.dataset.service||undefined,a.dataset.mode||undefined)));
+all('[data-service]').forEach(a=>a.addEventListener('click',()=>changeSelection(a.dataset.service||undefined,a.dataset.mode||undefined,a.dataset.plan||undefined)));
 function sync(){
  const links=channels(message.value.trim()||draft(true));
  ['#send-wa','#send-gmail','#send-mail'].forEach((sel,i)=>{
