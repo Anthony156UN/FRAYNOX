@@ -90,9 +90,32 @@ html=f'''<!DOCTYPE html>
 <div class="workout"><div class="tools js-only" role="group" aria-label="Formato de vista previa"><button data-format="desktop" aria-pressed="true" aria-label="Vista de computadora">{ic('screen')}PC</button><button data-format="mobile" aria-pressed="false" aria-label="Vista de celular">{ic('phone')}Móvil</button></div>
 <div class="live js-only"><div class="viewer" id="viewer"></div></div><div class="projects" aria-live="polite">{''.join(project(n) for n in range(6))}</div></div></div></section>
 <section id="planes" class="section shell">
-<div class="split"><div>{kicker('Planes')}<h2>Dos formas de empezar.</h2></div><p>Te enviamos el alcance, los plazos y el costo total por escrito antes de comenzar.</p></div>
-<div class="plans"><article>{ic('stack')}<h3>Pago único</h3><p>Para un proyecto con una entrega definida.</p><ul><li>Adelanto a cuenta del precio total</li><li>Saldo en la fecha acordada</li><li>Soporte posterior según propuesta</li></ul>{quote_link('',"Cotizar por proyecto","Pago único")}</article>
-<article>{ic('web')}<h3>Plan mensual</h3><p>Para quienes necesitan actualizaciones periódicas.</p><ul><li>Pago inicial por diseño y configuración</li><li>Primera cuota al comenzar el plan</li><li>Cambios, plazo y cancelación según contrato</li></ul>{quote_link('',"Consultar plan mensual","Plan mensual","primary")}</article></div>
+<div class="split"><div><p class="kicker">Planes FRAYNOX</p><h2>Tu negocio, <em>tu próximo nivel.</em></h2></div><p>Comienza con lo esencial o solicita una propuesta para tus necesidades. Conocerás los costos y condiciones antes de contratar.</p></div>
+<div class="plans fraynox-tiers">
+<article class="tier">
+<div class="tier-number">01 / EMPIEZA AQUÍ <span aria-hidden="true">✦</span></div>
+<h3>Esencial</h3><p>Tu primera presencia digital, clara y funcional.</p>
+<div class="tier-price"><strong>S/50 <small>/mes</small></strong><span>Precio referencial · configuración inicial por definir</span></div>
+<ul><li>Página de presentación sencilla</li><li>Diseño adaptable a celular</li><li>Botón de WhatsApp</li><li>Soporte básico según contrato</li></ul>
+<a href="#contacto" class="btn secondary" data-service="Página web básica" data-mode="Plan mensual" data-plan="Esencial">Consultar Esencial</a>
+</article>
+<article class="tier featured">
+<div class="tier-number">02 / CRECE CONTIGO <span aria-hidden="true">◈</span></div>
+<h3>Negocio</h3><p>Más espacio para mostrar servicios y captar consultas.</p>
+<div class="tier-price"><strong>A cotizar</strong><span>Cuota y configuración según alcance</span></div>
+<ul><li>Más secciones y contenido</li><li>Galería de servicios o productos</li><li>Formulario o contacto personalizado</li><li>Actualizaciones dentro del plan</li></ul>
+<a href="#contacto" class="btn primary" data-service="Página web básica" data-mode="Plan mensual" data-plan="Negocio">Cotizar Negocio</a>
+</article>
+<article class="tier">
+<div class="tier-number">03 / MÁS POSIBILIDADES <span aria-hidden="true">✧</span></div>
+<h3>Profesional</h3><p>Una presencia más completa, diseñada para tu operación.</p>
+<div class="tier-price"><strong>A cotizar</strong><span>Funciones y soporte definidos en la propuesta</span></div>
+<ul><li>Estructura web personalizada</li><li>Contenido y secciones avanzadas</li><li>Optimización técnica básica</li><li>Soporte con alcance acordado</li></ul>
+<a href="#contacto" class="btn secondary" data-service="Página web empresarial" data-mode="Plan mensual" data-plan="Profesional">Cotizar Profesional</a>
+</article>
+</div>
+<div class="tier-bottom"><div><strong>¿Prefieres pagar una sola vez?</strong><p>También desarrollamos proyectos con precio total definido y adelanto descontado del saldo.</p></div><a href="#contacto" class="btn secondary" data-mode="Pago único" data-plan="Proyecto de pago único">Cotizar por proyecto</a></div>
+<p class="tier-terms">Planes orientativos, no contratación automática. Antes de aceptar recibirás costo de configuración, mensualidades, duración, límites de cambios, dominio, alojamiento, renovación y condiciones de cancelación.</p>
 </section>
 <section id="proceso" class="section surface"><div class="shell steps">
 <div>{kicker('Nuestro proceso')}<h2>De la idea <em>a la web.</em></h2><div class="phases">
