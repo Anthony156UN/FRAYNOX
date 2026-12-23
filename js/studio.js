@@ -110,7 +110,7 @@ function changeSelection(s,m,plan){
  if(m!==undefined)mode.value=m;
  direct();
 }
-all('[data-service]').forEach(a=>a.addEventListener('click',()=>changeSelection(a.dataset.service||undefined,a.dataset.mode||undefined,a.dataset.plan||undefined)));
+all('[data-service],[data-plan]').forEach(a=>a.addEventListener('click',()=>changeSelection(a.dataset.service||undefined,a.dataset.mode||undefined,a.dataset.plan||undefined)));
 function sync(){
  const links=channels(message.value.trim()||draft(true));
  ['#send-wa','#send-gmail','#send-mail'].forEach((sel,i)=>{
