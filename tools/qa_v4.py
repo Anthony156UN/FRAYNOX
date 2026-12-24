@@ -34,9 +34,37 @@ with sync_playwright() as p:
             assert "Prueba sin envío" in page.locator("#message").input_value()
             page.locator("#message").fill("Prueba editada")
             assert "Prueba editada" in unquote(page.locator("#send-gmail").get_attribute("href"))
+
             page.keyboard.press("Escape")
+            # PULFROX: verify the quote estimates, modality and channel draft.
+            page.locator("#quote-count").fill("10")
+            assert "S/150" in page.locator("#quote-estimate").inner_text()
+            page.locator("#quote-count").fill("11")
+            assert "Más de 10 productos" in page.locator("#quote-estimate").inner_text()
+            page.locator("#service").select_option("Página web básica")
+            page.locator("#mode").select_option("Pago único")
+            assert "S/200" in page.locator("#quote-estimate").inner_text()
+            page.locator("#mode").select_option("Plan mensual")
+            est=page.locator("#quote-estimate").inner_text()
+            assert all(amount in est for amount in ("S/170","S/320","S/720","S/600"))
+            page.locator("#quote button[type=submit]").click()
+            msg=page.locator("#message").input_value()
+            assert "Estimado orientativo" in msg and "PULFROX" in msg and "S/320" in msg
+            assert "S/320" in unquote(page.locator("#send-wa").get_attribute("href"))
+            assert "Consulta PULFROX" in unquote(page.locator("#send-gmail").get_attribute("href"))
+            page.keyboard.press("Escape")
+            page.locator("#service").select_option("Menú digital PDF con QR")
+            assert page.locator("#mode").input_value()=="Pago único"
+            assert page.locator('#mode option[value="Plan mensual"], #mode option:has-text("Plan mensual")').last.is_disabled()
+            assert "S/50" in page.locator("#quote-estimate").inner_text()
+            page.locator("#quote-pdf").select_option("double")
+            assert "S/70" in page.locator("#quote-estimate").inner_text()
+            page.locator("#quote button[type=reset]").click()
+            page.wait_for_timeout(100)
+            assert page.locator("#service").input_value()==""
             page.locator("#motion").click()
             assert page.locator("#motion").get_attribute("aria-pressed")=="true"
+            page.locator('[data-to="0"]').click()
             page.locator('[data-step="1"]').click()
             assert "carta.html" in page.locator(".piece:visible").get_attribute("href")
             page.locator("#motion").click()

@@ -88,12 +88,12 @@ all('.plans article').forEach(a=>a.onpointermove=e=>{
 const form=one('#quote'),service=one('#service'),mode=one('#mode'),details=one('#details'),message=one('#message'),compose=one('#compose'),guide=one('#guide');
 const mail='anthonylayme201@gmail.com',wa='https://wa.me/51902707751?text=';
 function channels(msg){
- const value=encodeURIComponent(msg),subject=encodeURIComponent('Consulta FRAYNOX'+(service.value?' | '+service.value:''));
+ const value=encodeURIComponent(msg),subject=encodeURIComponent('Consulta PULFROX'+(service.value?' | '+service.value:''));
  return [wa+value,'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(mail)+'&su='+subject+'&body='+value,'mailto:'+mail+'?subject='+subject+'&body='+value];
 }
 let selectedPlan='';
 function draft(long){
- return ['Hola, FRAYNOX. Quisiera '+(service.value?'consultar sobre '+service.value:'cotizar un proyecto para mi negocio')+'.',mode.value?'Modalidad: '+mode.value+'.':'',selectedPlan?'Plan de interés: '+selectedPlan+'.':'',long?details.value.trim():''].filter(Boolean).join('\n');
+ return ['Hola, PULFROX. Quisiera '+(service.value?'consultar sobre '+service.value:'cotizar un proyecto para mi negocio')+'.',mode.value?'Modalidad: '+mode.value+'.':'',selectedPlan?'Plan de interés: '+selectedPlan+'.':'',long&&window.pulfroxSummary?window.pulfroxSummary():'',long?details.value.trim():''].filter(Boolean).join('\n');
 }
 function direct(){
  const [w,g,m]=channels(draft(false));
@@ -105,12 +105,13 @@ const params=new URLSearchParams(location.search),svc=params.get('servicio');
 if(Array.from(service.options).some(o=>o.value===svc))service.value=svc;
 direct();
 function changeSelection(s,m,plan){
- if(plan!==undefined)selectedPlan=plan;
+ selectedPlan=plan||'';
  if(s!==undefined)service.value=s;
  if(m!==undefined)mode.value=m;
+ if(window.pulfroxQuoteRefresh)window.pulfroxQuoteRefresh();
  direct();
 }
-all('[data-service],[data-plan]').forEach(a=>a.addEventListener('click',()=>changeSelection(a.dataset.service||undefined,a.dataset.mode||undefined,a.dataset.plan||undefined)));
+all('[data-service],[data-plan]').forEach(a=>a.addEventListener('click',()=>changeSelection(a.dataset.service||undefined,a.hasAttribute('data-mode')?a.dataset.mode:undefined,a.dataset.plan||undefined)));
 function sync(){
  const links=channels(message.value.trim()||draft(true));
  ['#send-wa','#send-gmail','#send-mail'].forEach((sel,i)=>{
@@ -225,3 +226,41 @@ addEventListener('scroll',queue,{passive:true});
 addEventListener('resize',()=>{queue();resizeFrame()});
 if('ResizeObserver' in window)new ResizeObserver(paint).observe(canvas);else addEventListener('resize',paint);
 paint();setMode();scrollUpdate();document.fonts.ready.then(queue);
+
+
+function pulfroxEstimate(s,m,pdf,count,extra){
+ const advanced=extra==='Login, pagos, carrito o panel';
+ if(advanced)return 'Proyecto personalizado: requiere revisión técnica y cotización. Las funciones avanzadas no están incluidas.';
+ const other=extra==='Funciones o contenido adicional';
+ if(s==='Menú digital PDF con QR')return (pdf==='double'?'S/70 · menú + carta PDF interactivos, pago único.':'S/50 · S/25 de adelanto y S/25 antes de entregar el PDF limpio; pago único.')+(other?' Extras a cotizar.':'');
+ if(!s)return 'Elige un servicio para estimar el costo.';
+ if(s==='Página web básica'){
+  if(m==='Plan mensual')return 'Landing básica desde S/50/mes; configuración desde S/120. Primer pago S/170; mínimo 4 mensualidades, S/320 total. Año 1 S/720, año 2 S/600. Hosting, .com estándar y mantenimiento básico incluidos.'+(other?' Extras a cotizar.':'');
+  return 'Landing básica desde S/200: S/120 al iniciar + S/80 al entregar. Dominio y hosting aparte si los administra PULFROX.'+(other?' Extras a cotizar.':'');
+ }
+ if(m==='Plan mensual')return 'Configuración y mensualidades a cotizar según alcance.';
+ if(s==='Carta web interactiva')return 'Carta web: desde S/120 por creación; alojamiento y dominio aparte si los gestionamos.'+(other?' Extras a cotizar.':'');
+ if(s==='Catálogo digital')return Number(count)>10?'Más de 10 productos: requiere cotización personalizada; el precio base es S/150 hasta 10 productos.':'Catálogo digital: desde S/150 por creación hasta 10 productos; alojamiento y dominio aparte si los gestionamos.'+(other?' Extras a cotizar.':'');
+ if(s==='Página web empresarial')return 'Web empresarial: desde S/300 por creación, según secciones; alojamiento y dominio aparte si los gestionamos.'+(other?' Extras a cotizar.':'');
+ return 'Servicio a cotizar según alcance.';
+}
+const quoteBusiness=one('#quote-business'),quotePdf=one('#quote-pdf'),quoteCount=one('#quote-count'),quoteContent=one('#quote-content'),quoteDomain=one('#quote-domain'),quoteExtra=one('#quote-extra'),quoteEstimate=one('#quote-estimate');
+function refreshPulfroxQuote(){
+ const pdf=service.value==='Menú digital PDF con QR';
+ one('#quote-pdf-label').hidden=!pdf;
+ one('#quote-count-label').hidden=pdf;
+ one('#quote-domain-label').hidden=pdf;
+ const mo=Array.from(mode.options).find(o=>o.value==='Plan mensual');
+ if(mo)mo.disabled=pdf;
+ if(pdf)mode.value='Pago único';
+ quoteEstimate.textContent=pulfroxEstimate(service.value,mode.value,quotePdf.value,quoteCount.value,quoteExtra.value);
+}
+window.pulfroxQuoteRefresh=refreshPulfroxQuote;
+window.pulfroxSummary=()=>{
+ const pdf=service.value==='Menú digital PDF con QR';
+ return [quoteBusiness.value?'Negocio: '+quoteBusiness.value+'.':'',pdf?'Formato: '+quotePdf.options[quotePdf.selectedIndex].text+'.':(quoteCount.value?'Cantidad: '+quoteCount.value+'.':''),'Contenido: '+quoteContent.value+'.',pdf?'':'Dominio: '+quoteDomain.value+'.','Extras: '+quoteExtra.value+'.','Estimado orientativo: '+quoteEstimate.textContent].filter(Boolean).join('\n');
+};
+[service,mode,quoteBusiness,quotePdf,quoteCount,quoteContent,quoteDomain,quoteExtra].forEach(el=>el.addEventListener('change',()=>{refreshPulfroxQuote();direct()}));
+quoteCount.addEventListener('input',refreshPulfroxQuote);
+form.addEventListener('reset',()=>setTimeout(()=>{selectedPlan='';refreshPulfroxQuote();direct()},0));
+refreshPulfroxQuote();

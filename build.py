@@ -21,7 +21,7 @@ icons={
 'spark':'M12 0Q14 10 24 12 14 14 12 24 10 14 0 12 10 10 12 0'}
 def ic(name):
  return f'<svg class="ico i-{name}" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="{icons[name]}"/></svg>'
-def logo():return '<a href="#inicio" class="brand" aria-label="Fraynox, inicio"><img src="favicon.svg" alt="" width="45" height="31">FRAYNOX</a>'
+def logo():return '<a href="#inicio" class="brand" aria-label="PULFROX, inicio"><img src="favicon.svg" alt="" width="40" height="40">PULFROX</a>'
 mountain='<svg viewBox="0 0 46 28"><path fill="none" stroke="white" stroke-width="2" d="M2 26 16 4l15 22ZM15 26 30 2l14 24Z"/></svg>'
 demos=[
  ('altura','Altura','Web de turismo','Una agencia de viajes presenta sus rutas por los Andes y ayuda a elegir una experiencia según el tipo de viaje.', 'Página web básica','andes.webp'),
@@ -31,12 +31,12 @@ demos=[
  ('basica','Taller Aurora','Web básica','Una página con los servicios del taller y un acceso directo para consultas.', 'Página web básica','foto-3747073.webp'),
  ('menu-qr','Mesa & Sabor','Menú con QR','Una carta en PDF que se puede abrir, descargar y compartir con un código QR.', 'Menú digital PDF con QR','foto-4748542.webp')]
 services=[
-('web','Web básica','Página web básica','Presenta tu negocio, tus horarios y tu ubicación en una sola página y recibe consultas por WhatsApp.',4),
-('case','Web empresarial','Página web empresarial','Organiza tus servicios, proyectos y canales de contacto en secciones con la identidad de tu empresa.',2),
-('book','Carta interactiva','Carta web interactiva','Tus comensales pueden explorar fotos, filtrar por categorías y consultar los precios de cada plato.',1),
-('stack','Catálogo digital','Catálogo digital','Muestra tus productos con fotos, categorías y precios para que tus clientes puedan elegir antes de escribirte.',3),
-('qr','Menú con QR','Menú digital PDF con QR','Pon tu carta en cada mesa. Diseñamos el PDF y el código QR que abre el menú desde el celular.',5),
-('fix','Mantenimiento','Mantenimiento web','Actualizamos tu contenido y revisamos cómo funciona tu sitio en computadora y celular.',None)]
+('web','Web básica','Página web básica','Desde S/200 por creación. Presentación, servicios, horarios, ubicación y contacto por WhatsApp.',4),
+('case','Web empresarial','Página web empresarial','Desde S/300 por creación. Presentación, servicios, galería y contacto; secciones según alcance.',2),
+('book','Carta interactiva','Carta web interactiva','Desde S/120 por creación. Platos, fotos, categorías, precios, acceso QR y contacto por WhatsApp; sin pagos en línea.',1),
+('stack','Catálogo digital','Catálogo digital','Desde S/150 por creación, hasta 10 productos. Fotos, categorías, precios y consultas por WhatsApp; más productos o funciones se cotizan.',3),
+('qr','Menú con QR','Menú digital PDF con QR','S/50 pago único (S/25 de adelanto y S/25 al entregar). Menú + carta PDF interactivos: S/70. QR estático y enlace con permisos acordados.',5),
+('fix','Mantenimiento','Mantenimiento web','A cotizar: actualizaciones de contenido y revisión de funcionamiento en PC y celular.',None)]
 def demo_url(n):return 'demos/ejemplos/'+demos[n][0]+'.html'
 def tab(n):return '<a href="#servicios" data-tab="'+str(n)+'">'+ic(services[n][0])+'<span>'+services[n][1]+'</span></a>'
 def front(n):
@@ -59,13 +59,13 @@ def project(n):
  code,name,service,desc,option,_=demos[n]
  return f'''<article class="work"><div class="mini" aria-hidden="true">{front(n)}</div><div class="desc"><span class="micro">{service}</span><h3>{escape(name)}</h3><p>{desc}</p><div class="row"><a class="btn primary small" href="{demo_url(n)}">Abrir demo</a>{quote_link(option,"Quiero algo similar",custom="textlink")}</div></div></article>'''
 def question(title,txt):return f'<details><summary>{title}{ic("plus")}</summary><p>{txt}</p></details>'
-WA='https://wa.me/51902707751?text='+quote('Hola, FRAYNOX. Quisiera cotizar un proyecto para mi negocio.')
+WA='https://wa.me/51902707751?text='+quote('Hola, PULFROX. Quisiera cotizar un proyecto para mi negocio.')
 mail='anthonylayme201@gmail.com'
 primary=f'<a href="{WA}" target="_blank" rel="noopener noreferrer" class="btn primary fast">{ic("wa")}Cotizar ahora</a>'
 html=f'''<!DOCTYPE html>
 <html lang="es-PE"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#09080d">
-<title>FRAYNOX · Diseño y desarrollo web en Perú</title><meta name="description" content="Diseñamos páginas web, cartas y catálogos digitales en Perú. Explora las demos de FRAYNOX y cotiza tu proyecto.">
+<title>PULFROX Estudio Digital · Diseño web en Perú</title><meta name="description" content="Diseñamos páginas web, cartas y catálogos digitales en Perú. Explora las demos de PULFROX y cotiza tu proyecto.">
 <link rel="icon" href="favicon.svg"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-wght-normal.woff2" crossorigin><link rel="preload" as="image" href="img/demos/andes.webp">
 <link rel="stylesheet" href="css/studio.css"><script defer src="js/studio.js"></script>
 </head><body>
@@ -85,57 +85,57 @@ html=f'''<!DOCTYPE html>
 <div class="shell band"><div class="svc-head">{kicker('Servicios')}<h2>¿Qué necesita <br>tu negocio?</h2><button id="help" class="linkicon js-only">{ic('compass')}Ayúdame a elegir</button></div>
 <div class="services">{''.join(info(n) for n in range(6))}</div></div></section>
 <section id="portafolio" class="surface section"><div class="shell">
-<div class="split"><div>{kicker('Proyectos')}<h2>Laboratorio <em>FRAYNOX.</em></h2></div><p>Prueba nuestras demos en PC y móvil. Los negocios y sus contenidos son ilustrativos.</p></div>
+<div class="split"><div>{kicker('Proyectos')}<h2>Laboratorio <em>PULFROX.</em></h2></div><p>Prueba nuestras demos en PC y móvil. Los negocios y sus contenidos son ilustrativos.</p></div>
 <div class="filters js-only" role="group" aria-label="Selecciona un proyecto">{''.join(f'<button data-project="{n}" aria-pressed="{"true" if n==0 else "false"}">{demos[n][2]}</button>' for n in range(6))}</div>
 <div class="workout"><div class="tools js-only" role="group" aria-label="Formato de vista previa"><button data-format="desktop" aria-pressed="true" aria-label="Vista de computadora">{ic('screen')}PC</button><button data-format="mobile" aria-pressed="false" aria-label="Vista de celular">{ic('phone')}Móvil</button></div>
 <div class="live js-only"><div class="viewer" id="viewer"></div></div><div class="projects" aria-live="polite">{''.join(project(n) for n in range(6))}</div></div></div></section>
 <section id="planes" class="section shell">
-<div class="split"><div><p class="kicker">Planes FRAYNOX</p><h2>Tu negocio, <em>tu próximo nivel.</em></h2></div><p>Comienza con lo esencial o solicita una propuesta para tus necesidades. Conocerás los costos y condiciones antes de contratar.</p></div>
+<div class="split"><div><p class="kicker">Planes PULFROX</p><h2>Tu negocio, <em>tu próximo nivel.</em></h2></div><p>Comienza con lo esencial o solicita una propuesta para tus necesidades. Conocerás los costos y condiciones antes de contratar.</p></div>
 <div class="plans fraynox-tiers">
 <article class="tier">
-<div class="tier-number">01 / EMPIEZA AQUÍ <span aria-hidden="true">✦</span></div>
-<h3>Esencial</h3><p>Tu primera presencia digital, clara y funcional.</p>
-<div class="tier-price"><strong>S/50 <small>/mes</small></strong><span>Precio referencial · configuración inicial por definir</span></div>
-<ul><li>Página de presentación sencilla</li><li>Diseño adaptable a celular</li><li>Botón de WhatsApp</li><li>Soporte básico según contrato</li></ul>
-<a href="#contacto" class="btn secondary" data-service="Página web básica" data-mode="Plan mensual" data-plan="Esencial">Consultar Esencial</a>
+<div class="tier-number">01 / PAGO ÚNICO <span aria-hidden="true">✦</span></div>
+<h3>Pago único</h3><p>Tu landing básica, sin mensualidad de desarrollo.</p>
+<div class="tier-price"><strong>Desde S/200</strong><span>Ejemplo: S/120 de adelanto + S/80 al entregar</span></div>
+<ul><li>Landing básica y archivos incluidos</li><li>Hosting y dominio aparte; infraestructura propia compatible</li><li>Cambios posteriores a cotizar</li></ul>
+<a href="#contacto" class="btn secondary" data-service="Página web básica" data-mode="Pago único" data-plan="Landing pago único">Cotizar pago único</a>
 </article>
 <article class="tier featured">
-<div class="tier-number">02 / CRECE CONTIGO <span aria-hidden="true">◈</span></div>
-<h3>Negocio</h3><p>Más espacio para mostrar servicios y captar consultas.</p>
-<div class="tier-price"><strong>A cotizar</strong><span>Cuota y configuración según alcance</span></div>
-<ul><li>Más secciones y contenido</li><li>Galería de servicios o productos</li><li>Formulario o contacto personalizado</li><li>Actualizaciones dentro del plan</li></ul>
-<a href="#contacto" class="btn primary" data-service="Página web básica" data-mode="Plan mensual" data-plan="Negocio">Cotizar Negocio</a>
+<div class="tier-number">02 / PLAN MENSUAL <span aria-hidden="true">◈</span></div>
+<h3>Mensual</h3><p>Landing básica administrada por PULFROX.</p>
+<div class="tier-price"><strong>Desde S/50 <small>/mes</small></strong><span>Configuración desde S/120 · primer pago S/170</span></div>
+<ul><li>Mínimo 4 pagos mensuales: S/320 total de ejemplo</li><li>Dominio .com estándar, hosting y mantenimiento básico incluidos</li><li>Dominio a tu nombre</li><li>Archivos: S/80 entre meses 4 y 11; sin costo extra tras 12 pagos</li></ul>
+<a href="#contacto" class="btn primary" data-service="Página web básica" data-mode="Plan mensual" data-plan="Landing mensual">Cotizar plan mensual</a>
 </article>
 <article class="tier">
-<div class="tier-number">03 / MÁS POSIBILIDADES <span aria-hidden="true">✧</span></div>
-<h3>Profesional</h3><p>Una presencia más completa, diseñada para tu operación.</p>
+<div class="tier-number">03 / A MEDIDA <span aria-hidden="true">✧</span></div>
+<h3>A medida</h3><p>Carta web, catálogo, web empresarial y otros proyectos.</p>
 <div class="tier-price"><strong>A cotizar</strong><span>Funciones y soporte definidos en la propuesta</span></div>
-<ul><li>Estructura web personalizada</li><li>Contenido y secciones avanzadas</li><li>Optimización técnica básica</li><li>Soporte con alcance acordado</li></ul>
-<a href="#contacto" class="btn secondary" data-service="Página web empresarial" data-mode="Plan mensual" data-plan="Profesional">Cotizar Profesional</a>
+<ul><li>Configuración, modalidad y soporte según alcance</li><li>Funciones avanzadas bajo revisión técnica</li><li>Presupuesto y condiciones antes de contratar</li></ul>
+<a href="#contacto" class="btn secondary" data-service="Proyecto personalizado" data-mode="" data-plan="A medida">Cotizar proyecto</a>
 </article>
 </div>
-<div class="tier-bottom"><div><strong>¿Prefieres pagar una sola vez?</strong><p>También desarrollamos proyectos con precio total definido y adelanto descontado del saldo.</p></div><a href="#contacto" class="btn secondary" data-mode="Pago único" data-plan="Proyecto de pago único">Cotizar por proyecto</a></div>
-<p class="tier-terms">Planes orientativos, no contratación automática. Antes de aceptar recibirás costo de configuración, mensualidades, duración, límites de cambios, dominio, alojamiento, renovación y condiciones de cancelación.</p>
+<div class="tier-bottom"><div><strong>¿Qué ocurre con las renovaciones?</strong><p>Mensual: no hay segundo cobro de configuración ni anualidad separada; año 1 S/720 y año 2 S/600 en el ejemplo. Si cancelas, conservas tu dominio y gestionas las renovaciones futuras.</p></div><a href="#contacto" class="btn secondary" data-mode="Pago único" data-plan="Proyecto de pago único">Cotizar por proyecto</a></div>
+<p class="tier-terms">Ejemplo de landing básica sin extras. Precio, capacidad y alcance se confirman antes de contratar. Meses 4–11: adquisición de archivos por S/80 adicionales si se mantiene alcance original. Tras 12 mensualidades pagadas, archivos incluidos; seguir pagando el servicio conserva alojamiento y mantenimiento.</p>
 </section>
 <section id="proceso" class="section surface"><div class="shell steps">
 <div>{kicker('Nuestro proceso')}<h2>De la idea <em>a la web.</em></h2><div class="phases">
 {''.join(f'<article><h3>{title}</h3><p>{txt}</p></article>' for title,txt in [('Definimos el objetivo','Acordamos qué debe poder hacer tu cliente, qué contenidos necesitas y cuánto costará el proyecto.'),('Diseñamos contigo','Revisas una propuesta visual antes de cerrar el diseño para computadora y celular.'),('Damos vida al diseño','Programamos las interacciones y probamos contigo el recorrido de tus visitantes.'),('Publicamos','Con tu aprobación, conectamos el dominio y te explicamos cómo solicitar cambios y soporte.')])}
 </div></div><div class="sequence" aria-hidden="true"><div class="sketch"><b></b><b></b><b></b><b></b></div><div class="model">{front(0)}</div><div class="pocket">{front(0)}</div></div></div></section>
-<section id="estudio" class="shell section about"><div class="mascot"><img src="assets/mascot/gallito.webp" loading="lazy" alt="Gallito blanco de FRAYNOX con su laptop"></div><div>
-{kicker('El estudio')}<h2>Detrás de FRAYNOX.</h2>
+<section id="estudio" class="shell section about"><div class="mascot"><img src="assets/mascot/pulfrox.jpeg" loading="lazy" alt="Pulpo morado pixelado de PULFROX"></div><div>
+{kicker('El estudio')}<h2>Detrás de PULFROX.</h2>
 <p>Soy Anthony Frank Ochupe Layme. Estudio Desarrollo de Sistemas de Información en Perú y diseño sitios para que cada negocio tenga un espacio propio en internet.</p>
-<p>Mis ideas suelen tomar forma de noche. De ahí nació FRAYNOX, una mezcla de Frank, Layme y <i>nox</i>, «noche» en latín.</p><strong class="signature">Frank Layme</strong></div></section>
+<p>PULFROX nació para crear soluciones digitales que ayuden a los negocios a crecer, con creatividad y rapidez.</p><strong class="signature">Frank Layme</strong></div></section>
 <section id="preguntas" class="shell section faq"><h2>Preguntas frecuentes.</h2><div>
-{question('¿Cuánto cuesta mi web?', 'Depende de las páginas, el contenido, las funciones y el soporte que necesites. Cuéntanos qué hace tu negocio para que preparemos una propuesta.')}
-{question('¿El adelanto y el pago inicial son lo mismo?', 'En el pago único, el adelanto se descuenta del total. En un plan mensual, la configuración inicial se cotiza por separado de las mensualidades. Antes de aceptar verás cuánto pagas al comenzar y cuánto en cada cuota.')}
-{question('¿Qué incluye el dominio y el alojamiento?', 'El dominio es la dirección de tu web y el alojamiento permite visitarla. La cotización indica si están incluidos, quién los administra y cuánto costarán las renovaciones.')}
-{question('¿Qué pasa si cancelo el plan mensual?', 'Antes de contratar acordamos la duración mínima, el aviso de cancelación y qué pasará con el sitio, los archivos y el dominio al finalizar el plan.')}
-{question('¿Puedo pedir algo diferente?', 'Sí. Para empresas, restaurantes y proyectos personalizados estudiamos las funciones que necesitas y te explicamos el alcance antes de cotizar.')}
+{question('¿Cuánto cuesta mi web?', 'Menú PDF con QR S/50 (menú + carta S/70); carta web desde S/120; catálogo web desde S/150 hasta 10 productos; landing desde S/200; web empresarial desde S/300. Los precios desde se confirman según alcance.')}
+{question('¿El adelanto y el pago inicial son lo mismo?', 'Landing de ejemplo: pago único S/120 de adelanto + S/80 al entregar = S/200. Plan mensual: S/120 de configuración + S/50 por mes. Primer pago S/170, mínimo 4 mensualidades (S/320). Primer año S/720; segundo S/600 si se mantiene alcance y tarifa.')}
+{question('¿Qué incluye el dominio y el alojamiento?', 'En pago único, dominio y hosting se cotizan y renuevan aparte si los gestionamos; puedes usar infraestructura compatible propia. En mensual, dominio .com estándar, hosting y mantenimiento básico incluidos mientras esté activo, sin anualidad separada. El dominio queda a nombre del cliente.')}
+{question('¿Qué pasa si cancelo el plan mensual?', 'Landing básica mensual: mínimo 4 mensualidades. Entre los meses 4 y 11 puedes adquirir los archivos por S/80 adicionales si se mantiene el alcance original; tras 12 mensualidades pagadas te entregamos los archivos sin costo extra. Si cancelas, conservas el dominio y gestionas futuras renovaciones. Hosting no perpetuo.')}
+{question('¿Puedo pedir algo diferente?', 'Sí. Login, carrito, pagos online, panel administrativo, dominios premium, cambios ilimitados o funciones avanzadas no están incluidos; requieren cotización y validación técnica.')}
 </div></section>
-<section id="contacto" class="section surface"><div class="shell reach"><div>{kicker('Contacto')}<h2>Hablemos de<br><em>tu proyecto.</em></h2><p>Escríbenos directamente o prepara tu consulta antes de elegir el canal.</p><div class="row">{primary.replace("Cotizar ahora","WhatsApp")}<a class="btn secondary" target="_blank" rel="noopener noreferrer" id="gmail-direct" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={mail}">{ic('mail')}Gmail</a></div><a class="mail" id="mail-direct" href="mailto:{mail}">{mail}</a><br>{quote_link('Soporte o renovación','Solicitar soporte o renovación',custom='textlink')}</div>
-<form id="quote" class="js-only"><h3>Prepara tu consulta</h3><div class="group"><label>Servicio<select id="service"><option value="">Consulta general</option>{''.join('<option>'+s[2]+'</option>' for s in services)}<option>Proyecto personalizado</option><option>Soporte o renovación</option></select></label>
+<section id="contacto" class="section surface"><div class="shell reach"><div>{kicker('Contacto')}<h2>Hablemos de<br><em>tu proyecto.</em></h2><p>Escríbenos directamente o prepara tu consulta antes de elegir el canal.</p><div class="row">{primary.replace("Cotizar ahora","WhatsApp")}<a class="btn secondary" target="_blank" rel="noopener noreferrer" id="gmail-direct" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={mail}&amp;su=Consulta%20PULFROX&amp;body=Hola%2C%20PULFROX.%20Quisiera%20cotizar%20un%20proyecto%20para%20mi%20negocio.">{ic('mail')}Gmail</a></div><a class="mail" id="mail-direct" href="mailto:{mail}">{mail}</a><br>{quote_link('Soporte o renovación','Solicitar soporte o renovación',custom='textlink')}</div>
+<form id="quote" class="js-only"><h3>Cotizador inteligente</h3><div class="group"><label>Servicio<select id="service"><option value="">Consulta general</option>{''.join('<option>'+s[2]+'</option>' for s in services)}<option>Proyecto personalizado</option><option>Soporte o renovación</option></select></label>
 <label>Modalidad<select id="mode"><option value="">Por definir</option><option>Pago único</option><option>Plan mensual</option></select></label></div>
-<label>Sobre tu negocio<textarea id="details" placeholder="Tengo una cafetería y quiero mostrar mi carta…" rows="3" maxlength="550"></textarea></label><button class="btn secondary" type="submit">Preparar consulta</button><p class="note">Podrás editar el mensaje antes de abrir la aplicación y enviarlo.</p></form>
+<div class="pulfrox-fields"><label>Tipo de negocio<select id="quote-business"><option value="">Selecciona</option><option>Restaurante o cafetería</option><option>Tienda</option><option>Empresa de servicios</option><option>Profesional independiente</option><option>Otro</option></select></label><label id="quote-pdf-label" hidden>Formato PDF<select id="quote-pdf"><option value="simple">Menú o carta individual</option><option value="double">Menú + carta interactivos</option></select></label><label id="quote-count-label">Número de productos, platos o secciones<input id="quote-count" type="number" min="1" max="10000" placeholder="Ej. 10"></label><label>Contenido disponible<select id="quote-content"><option>Por definir</option><option>Tengo textos y fotos</option><option>Necesito ayuda con el contenido</option></select></label><label id="quote-domain-label">¿Tienes dominio?<select id="quote-domain"><option>Por definir</option><option>Sí, tengo dominio</option><option>No, necesito dominio</option></select></label><label>Extras<select id="quote-extra"><option>Ninguno</option><option>Funciones o contenido adicional</option><option>Login, pagos, carrito o panel</option></select></label></div><div id="quote-estimate" class="pulfrox-estimate" aria-live="polite">Elige un servicio para estimar el costo.</div><p class="note">Estimado orientativo, sujeto a validación. No se envían ni guardan datos automáticamente.</p><label>Sobre tu negocio<textarea id="details" placeholder="Cuéntanos qué necesitas…" rows="3" maxlength="550"></textarea></label><div class="row"><button class="btn primary" type="submit">Preparar cotización</button><button class="btn secondary" type="reset">Reiniciar</button></div><p class="note">Podrás editar el mensaje antes de abrir la aplicación y enviarlo.</p></form>
 </div></section></main>
 <footer class="shell">{logo()}<div><a href="https://www.instagram.com/fraxel156/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596882193093" target="_blank" rel="noopener noreferrer">Facebook</a><a href="legal/privacidad.html">Privacidad</a></div></footer>
 <a href="{WA}" class="floating" aria-label="Consultar por WhatsApp" target="_blank" rel="noopener noreferrer" hidden>{ic('wa')}</a>
