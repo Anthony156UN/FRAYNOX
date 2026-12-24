@@ -21,7 +21,7 @@ icons={
 'spark':'M12 0Q14 10 24 12 14 14 12 24 10 14 0 12 10 10 12 0'}
 def ic(name):
  return f'<svg class="ico i-{name}" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="{icons[name]}"/></svg>'
-def logo():return '<a href="#inicio" class="brand" aria-label="PULFROX, inicio"><img src="favicon.svg" alt="" width="40" height="40">PULFROX</a>'
+def logo():return '<a href="#inicio" class="brand" aria-label="PULFROX, inicio"><img src="assets/mascot/pulfrox-favicon-r3.png" alt="" width="40" height="40">PULFROX</a>'
 mountain='<svg viewBox="0 0 46 28"><path fill="none" stroke="white" stroke-width="2" d="M2 26 16 4l15 22ZM15 26 30 2l14 24Z"/></svg>'
 demos=[
  ('altura','Altura','Web de turismo','Una agencia de viajes presenta sus rutas por los Andes y ayuda a elegir una experiencia según el tipo de viaje.', 'Página web básica','andes.webp'),
@@ -47,8 +47,9 @@ def front(n):
  return f'''<div class="composition pic-{n}"><img src="img/demos/{demos[n][-1]}" alt="" draggable="false" {"fetchpriority='high'" if n==0 else "loading='lazy'"}>
  <div class="artbar"><b>{brand}</b><span>{nav}</span><i></i></div>
  <div class="arttitle">{head}<small>{cta}</small></div><div class="artfoot"><span></span><span></span><span></span></div></div>'''
+scene_labels=["ALTURA Expediciones Nosotros Contacto Explora los Andes. Ver expediciones. Abrir demostración de Altura","Mesa & Sabor Carta Nosotros Ubicación Sabores para compartir. Explorar la carta. Abrir demostración de Mesa & Sabor","Horizonte Estudio Proyectos Contacto Espacios para vivir. Ver proyectos. Abrir demostración de Estudio Horizonte"]
 def scenes():
- return ''.join(f'<a class="piece" href="{demo_url(n)}" aria-label="Abrir demostración de {escape(demos[n][1])}" {"" if not n else "hidden"}><div class="motion" aria-hidden="true"><div class="pane back"></div><div class="pane middle"></div><div class="monitor"><div class="bar"><div></div><span></span><i></i></div><div class="desktop">{front(n)}</div></div><div class="handset"><div class="glass"><div class="notch"></div>{front(n)}<i class="swipe"></i></div></div></div></a>' for n in range(3))
+ return ''.join(f'<a class="piece" href="{demo_url(n)}" aria-label="{escape(scene_labels[n])}" {"" if not n else "hidden"}><div class="motion" aria-hidden="true"><div class="pane back"></div><div class="pane middle"></div><div class="monitor"><div class="bar"><div></div><span></span><i></i></div><div class="desktop">{front(n)}</div></div><div class="handset"><div class="glass"><div class="notch"></div>{front(n)}<i class="swipe"></i></div></div></div></a>' for n in range(3))
 def kicker(title):return '<p class="kicker">'+ic('spark')+title+'</p>'
 def quote_link(service='',title='Cotizar proyecto',mode='',custom='secondary'):
  return '<a href="#contacto" class="btn '+custom+'" data-service="'+service+'" data-mode="'+mode+'">'+title+'</a>'
@@ -66,7 +67,8 @@ html=f'''<!DOCTYPE html>
 <html lang="es-PE"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#09080d">
 <title>PULFROX Estudio Digital · Diseño web en Perú</title><meta name="description" content="Diseñamos páginas web, cartas y catálogos digitales en Perú. Explora las demos de PULFROX y cotiza tu proyecto.">
-<link rel="icon" href="favicon.svg"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-wght-normal.woff2" crossorigin><link rel="preload" as="image" href="img/demos/andes.webp">
+<link rel="canonical" href="https://anthony156un.github.io/FRAYNOX/"><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="PULFROX Estudio Digital"><meta property="og:title" content="PULFROX Estudio Digital"><meta property="og:description" content="Páginas web, cartas digitales y catálogos para que tu negocio tenga presencia digital."><meta property="og:url" content="https://anthony156un.github.io/FRAYNOX/"><meta property="og:image" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r3.jpg"><meta property="og:image:secure_url" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r3.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Logotipo de PULFROX: pulpo pixelado morado con ojos blancos"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="PULFROX Estudio Digital"><meta name="twitter:description" content="Páginas web, cartas digitales y catálogos para tu negocio."><meta name="twitter:image" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r3.jpg"><meta name="twitter:image:alt" content="Pulpo pixelado morado de PULFROX">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/mascot/pulfrox-favicon-r3.png"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-wght-normal.woff2" crossorigin><link rel="preload" as="image" href="img/demos/andes.webp">
 <link rel="stylesheet" href="css/studio.css"><script defer src="js/studio.js"></script>
 </head><body>
 <a class="skip" href="#servicios">Saltar a servicios</a>
@@ -87,7 +89,7 @@ html=f'''<!DOCTYPE html>
 <section id="portafolio" class="surface section"><div class="shell">
 <div class="split"><div>{kicker('Proyectos')}<h2>Laboratorio <em>PULFROX.</em></h2></div><p>Prueba nuestras demos en PC y móvil. Los negocios y sus contenidos son ilustrativos.</p></div>
 <div class="filters js-only" role="group" aria-label="Selecciona un proyecto">{''.join(f'<button data-project="{n}" aria-pressed="{"true" if n==0 else "false"}">{demos[n][2]}</button>' for n in range(6))}</div>
-<div class="workout"><div class="tools js-only" role="group" aria-label="Formato de vista previa"><button data-format="desktop" aria-pressed="true" aria-label="Vista de computadora">{ic('screen')}PC</button><button data-format="mobile" aria-pressed="false" aria-label="Vista de celular">{ic('phone')}Móvil</button></div>
+<div class="workout"><div class="tools js-only" role="group" aria-label="Formato de vista previa"><button data-format="desktop" aria-pressed="true" aria-label="PC, vista de computadora">{ic('screen')}PC</button><button data-format="mobile" aria-pressed="false" aria-label="Móvil, vista de celular">{ic('phone')}Móvil</button></div>
 <div class="live js-only"><div class="viewer" id="viewer"></div></div><div class="projects" aria-live="polite">{''.join(project(n) for n in range(6))}</div></div></div></section>
 <section id="planes" class="section shell">
 <div class="split"><div><p class="kicker">Planes PULFROX</p><h2>Tu negocio, <em>tu próximo nivel.</em></h2></div><p>Comienza con lo esencial o solicita una propuesta para tus necesidades. Conocerás los costos y condiciones antes de contratar.</p></div>
