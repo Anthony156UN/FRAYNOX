@@ -228,23 +228,20 @@ if('ResizeObserver' in window)new ResizeObserver(paint).observe(canvas);else add
 paint();setMode();scrollUpdate();document.fonts.ready.then(queue);
 
 
-function pulfroxEstimate(s,m,pdf,count,extra){
- const advanced=extra==='Login, pagos, carrito o panel';
- if(advanced)return 'Proyecto personalizado: requiere revisión técnica y cotización. Las funciones avanzadas no están incluidas.';
- const other=extra==='Funciones o contenido adicional';
- if(s==='Menú digital PDF con QR')return (pdf==='double'?'S/70 · menú + carta PDF interactivos, pago único.':'S/50 · S/25 de adelanto y S/25 antes de entregar el PDF limpio; pago único.')+(other?' Extras a cotizar.':'');
+function pulfroxEstimate(s,m,pdf,count){
+ if(s==='Menú digital PDF con QR')return (pdf==='double'?'S/70 · menú + carta PDF interactivos, pago único.':'S/50 · S/25 de adelanto y S/25 antes de entregar el PDF limpio; pago único.');
  if(!s)return 'Elige un servicio para estimar el costo.';
  if(s==='Página web básica'){
-  if(m==='Plan mensual')return 'Landing básica desde S/50/mes; configuración desde S/120. Primer pago S/170; mínimo 4 mensualidades, S/320 total. Año 1 S/720, año 2 S/600. Hosting, .com estándar y mantenimiento básico incluidos.'+(other?' Extras a cotizar.':'');
-  return 'Landing básica desde S/200: S/120 al iniciar + S/80 al entregar. Dominio y hosting aparte si los administra PULFROX.'+(other?' Extras a cotizar.':'');
+  if(m==='Plan mensual')return 'Landing básica desde S/50/mes; configuración desde S/120. Primer pago S/170; mínimo 4 mensualidades, S/320 total. Año 1 S/720, año 2 S/600. Hosting, .com estándar y mantenimiento básico incluidos.';
+  return 'Landing básica desde S/200: S/120 al iniciar + S/80 al entregar. Dominio y hosting aparte si los administra PULFROX.';
  }
  if(m==='Plan mensual')return 'Configuración y mensualidades a cotizar según alcance.';
- if(s==='Carta web interactiva')return 'Carta web: desde S/120 por creación; alojamiento y dominio aparte si los gestionamos.'+(other?' Extras a cotizar.':'');
- if(s==='Catálogo digital')return Number(count)>10?'Más de 10 productos: requiere cotización personalizada; el precio base es S/150 hasta 10 productos.':'Catálogo digital: desde S/150 por creación hasta 10 productos; alojamiento y dominio aparte si los gestionamos.'+(other?' Extras a cotizar.':'');
- if(s==='Página web empresarial')return 'Web empresarial: desde S/300 por creación, según secciones; alojamiento y dominio aparte si los gestionamos.'+(other?' Extras a cotizar.':'');
+ if(s==='Carta web interactiva')return 'Carta web: desde S/120 por creación; alojamiento y dominio aparte si los gestionamos.';
+ if(s==='Catálogo digital')return Number(count)>10?'Más de 10 productos: requiere cotización personalizada; el precio base es S/150 hasta 10 productos.':'Catálogo digital: desde S/150 por creación hasta 10 productos; alojamiento y dominio aparte si los gestionamos.';
+ if(s==='Página web empresarial')return 'Web empresarial: desde S/300 por creación, según secciones; alojamiento y dominio aparte si los gestionamos.';
  return 'Servicio a cotizar según alcance.';
 }
-const quoteBusiness=one('#quote-business'),quotePdf=one('#quote-pdf'),quoteCount=one('#quote-count'),quoteContent=one('#quote-content'),quoteDomain=one('#quote-domain'),quoteExtra=one('#quote-extra'),quoteEstimate=one('#quote-estimate');
+const quoteBusiness=one('#quote-business'),quotePdf=one('#quote-pdf'),quoteCount=one('#quote-count'),quoteContent=one('#quote-content'),quoteDomain=one('#quote-domain'),quoteEstimate=one('#quote-estimate');
 function refreshPulfroxQuote(){
  const pdf=service.value==='Menú digital PDF con QR';
  one('#quote-pdf-label').hidden=!pdf;
@@ -253,14 +250,14 @@ function refreshPulfroxQuote(){
  const mo=Array.from(mode.options).find(o=>o.value==='Plan mensual');
  if(mo)mo.disabled=pdf;
  if(pdf)mode.value='Pago único';
- quoteEstimate.textContent=pulfroxEstimate(service.value,mode.value,quotePdf.value,quoteCount.value,quoteExtra.value);
+ quoteEstimate.textContent=pulfroxEstimate(service.value,mode.value,quotePdf.value,quoteCount.value);
 }
 window.pulfroxQuoteRefresh=refreshPulfroxQuote;
 window.pulfroxSummary=()=>{
  const pdf=service.value==='Menú digital PDF con QR';
- return [quoteBusiness.value?'Negocio: '+quoteBusiness.value+'.':'',pdf?'Formato: '+quotePdf.options[quotePdf.selectedIndex].text+'.':(quoteCount.value?'Cantidad: '+quoteCount.value+'.':''),'Contenido: '+quoteContent.value+'.',pdf?'':'Dominio: '+quoteDomain.value+'.','Extras: '+quoteExtra.value+'.','Estimado orientativo: '+quoteEstimate.textContent].filter(Boolean).join('\n');
+ return [quoteBusiness.value?'Negocio: '+quoteBusiness.value+'.':'',pdf?'Formato: '+quotePdf.options[quotePdf.selectedIndex].text+'.':(quoteCount.value?'Cantidad: '+quoteCount.value+'.':''),'Contenido: '+quoteContent.value+'.',pdf?'':'Dominio: '+quoteDomain.value+'.','Estimado orientativo: '+quoteEstimate.textContent].filter(Boolean).join('\n');
 };
-[service,mode,quoteBusiness,quotePdf,quoteCount,quoteContent,quoteDomain,quoteExtra].forEach(el=>el.addEventListener('change',()=>{refreshPulfroxQuote();direct()}));
+[service,mode,quoteBusiness,quotePdf,quoteCount,quoteContent,quoteDomain].forEach(el=>el.addEventListener('change',()=>{refreshPulfroxQuote();direct()}));
 quoteCount.addEventListener('input',refreshPulfroxQuote);
 form.addEventListener('reset',()=>setTimeout(()=>{selectedPlan='';refreshPulfroxQuote();direct()},0));
 refreshPulfroxQuote();

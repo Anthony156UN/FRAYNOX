@@ -24,6 +24,8 @@ with sync_playwright() as p:
             for sel in (".talk",".actions .fast",".actions .secondary",".reach .fast","#gmail-direct"):
                 assert page.locator(sel).is_visible(),(engine,width,sel)
             assert page.locator("[data-service-card]").count()==6
+            assert page.locator("#quote-extra").count()==0
+            assert page.locator("text=Próximamente incorporaremos funciones avanzadas").count()==1
             assert page.locator(".services .textlink").count()==5
             page.locator('[data-tab="3"]').click()
             page.locator('.services [data-service="Catálogo digital"]').click()
@@ -50,6 +52,7 @@ with sync_playwright() as p:
             page.locator("#quote button[type=submit]").click()
             msg=page.locator("#message").input_value()
             assert "Estimado orientativo" in msg and "PULFROX" in msg and "S/320" in msg
+            assert "Extras:" not in msg
             assert "S/320" in unquote(page.locator("#send-wa").get_attribute("href"))
             assert "Consulta PULFROX" in unquote(page.locator("#send-gmail").get_attribute("href"))
             page.keyboard.press("Escape")
