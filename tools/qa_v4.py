@@ -25,6 +25,9 @@ with sync_playwright() as p:
                 assert page.locator(sel).is_visible(),(engine,width,sel)
             assert page.locator("[data-service-card]").count()==6
             assert page.locator("#quote-extra").count()==0
+            plan_terms=page.locator(".tier-bottom").inner_text()
+            assert all(t in plan_terms for t in ("Antes de 4 mensualidades", "De 4 a 11 mensualidades pagadas", "S/80 adicionales", "Desde 12 mensualidades pagadas", "sin anualidad aparte"))
+            assert page.locator(".tier-bottom a").get_attribute("data-mode")=="Plan mensual"
             assert page.locator("text=Próximamente incorporaremos funciones avanzadas").count()==1
             assert page.locator(".services .textlink").count()==5
             page.locator('[data-tab="3"]').click()
