@@ -237,6 +237,7 @@ function pulfroxEstimate(s,m,pdf,count){
  }
  if(m==='Plan mensual')return 'Configuración y mensualidades a cotizar según alcance.';
  if(s==='Carta web interactiva')return 'Carta web: desde S/120 por creación; alojamiento y dominio aparte si los gestionamos.';
+ if(s==='Catálogo digital'&&!count)return 'Catálogo digital: desde S/150 por creación hasta 10 productos. Confirma la cantidad aproximada para ajustar la cotización; alojamiento y dominio según modalidad.';
  if(s==='Catálogo digital')return Number(count)>10?'Más de 10 productos: requiere cotización personalizada; el precio base es S/150 hasta 10 productos.':'Catálogo digital: desde S/150 por creación hasta 10 productos; alojamiento y dominio aparte si los gestionamos.';
  if(s==='Página web empresarial')return 'Web empresarial: desde S/300 por creación, según secciones; alojamiento y dominio aparte si los gestionamos.';
  return 'Servicio a cotizar según alcance.';
@@ -245,7 +246,7 @@ const quoteBusiness=one('#quote-business'),quotePdf=one('#quote-pdf'),quoteCount
 function refreshPulfroxQuote(){
  const pdf=service.value==='Menú digital PDF con QR';
  one('#quote-pdf-label').hidden=!pdf;
- one('#quote-count-label').hidden=pdf;
+ one('#quote-count-label').hidden=service.value!=='Catálogo digital';
  one('#quote-domain-label').hidden=pdf;
  const mo=Array.from(mode.options).find(o=>o.value==='Plan mensual');
  if(mo)mo.disabled=pdf;
@@ -255,9 +256,8 @@ function refreshPulfroxQuote(){
 window.pulfroxQuoteRefresh=refreshPulfroxQuote;
 window.pulfroxSummary=()=>{
  const pdf=service.value==='Menú digital PDF con QR';
- return [quoteBusiness.value?'Negocio: '+quoteBusiness.value+'.':'',pdf?'Formato: '+quotePdf.options[quotePdf.selectedIndex].text+'.':(quoteCount.value?'Cantidad: '+quoteCount.value+'.':''),'Contenido: '+quoteContent.value+'.',pdf?'':'Dominio: '+quoteDomain.value+'.','Estimado orientativo: '+quoteEstimate.textContent].filter(Boolean).join('\n');
+ return [quoteBusiness.value?'Negocio: '+quoteBusiness.value+'.':'',pdf?'Formato: '+quotePdf.options[quotePdf.selectedIndex].text+'.':(service.value==='Catálogo digital'?'Productos: '+quoteCount.options[quoteCount.selectedIndex].text+'.':''),'Contenido: '+quoteContent.value+'.',pdf?'':'Dominio: '+quoteDomain.value+'.','Estimado orientativo: '+quoteEstimate.textContent].filter(Boolean).join('\n');
 };
 [service,mode,quoteBusiness,quotePdf,quoteCount,quoteContent,quoteDomain].forEach(el=>el.addEventListener('change',()=>{refreshPulfroxQuote();direct()}));
-quoteCount.addEventListener('input',refreshPulfroxQuote);
 form.addEventListener('reset',()=>setTimeout(()=>{selectedPlan='';refreshPulfroxQuote();direct()},0));
 refreshPulfroxQuote();

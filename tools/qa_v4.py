@@ -39,11 +39,15 @@ with sync_playwright() as p:
 
             page.keyboard.press("Escape")
             # PULFROX: verify the quote estimates, modality and channel draft.
-            page.locator("#quote-count").fill("10")
+            assert page.locator("#quote-count").is_visible()
+            assert page.locator("#quote-count").input_value()==""
+            assert "Confirma la cantidad aproximada" in page.locator("#quote-estimate").inner_text()
+            page.locator("#quote-count").select_option("10")
             assert "S/150" in page.locator("#quote-estimate").inner_text()
-            page.locator("#quote-count").fill("11")
+            page.locator("#quote-count").select_option("11")
             assert "Más de 10 productos" in page.locator("#quote-estimate").inner_text()
             page.locator("#service").select_option("Página web básica")
+            assert not page.locator("#quote-count").is_visible()
             page.locator("#mode").select_option("Pago único")
             assert "S/200" in page.locator("#quote-estimate").inner_text()
             page.locator("#mode").select_option("Plan mensual")
@@ -52,7 +56,7 @@ with sync_playwright() as p:
             page.locator("#quote button[type=submit]").click()
             msg=page.locator("#message").input_value()
             assert "Estimado orientativo" in msg and "PULFROX" in msg and "S/320" in msg
-            assert "Extras:" not in msg
+            assert "Extras:" not in msg and "Productos:" not in msg
             assert "S/320" in unquote(page.locator("#send-wa").get_attribute("href"))
             assert "Consulta PULFROX" in unquote(page.locator("#send-gmail").get_attribute("href"))
             page.keyboard.press("Escape")
