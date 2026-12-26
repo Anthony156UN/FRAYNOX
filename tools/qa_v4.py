@@ -19,7 +19,7 @@ with sync_playwright() as p:
             errors=[];bad=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
-            page.add_init_script("Date.now=()=>Date.parse('2026-12-26T12:00:00-05:00')")
+            page.add_init_script("window.__PULFROX_QA_NORMAL=true")
             page.goto(base+"/index.html");page.wait_for_timeout(350)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(engine,width,"overflow")
             for sel in (".talk",".actions .fast",".actions .secondary",".reach .fast","#gmail-direct"):
@@ -93,7 +93,7 @@ with sync_playwright() as p:
         page.close()
         for demo in ("altura.html","menu-qr.html","basica.html","carta.html","web.html","catalogo.html"):
             page=browser.new_page(viewport={"width":390,"height":844})
-            page.add_init_script("Date.now=()=>Date.parse('2026-12-26T12:00:00-05:00')")
+            page.add_init_script("window.__PULFROX_QA_NORMAL=true")
             assert page.goto(base+"/demos/ejemplos/"+demo).ok
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),demo
             page.locator('a[href*="?servicio="]').click()
@@ -106,10 +106,12 @@ with sync_playwright() as p:
             errors=[];bad=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
-            page.add_init_script("Date.now=()=>Date.parse('2027-01-03T12:00:00-05:00')")
             page.goto(base+"/index.html")
             dialog=page.locator("#launch-dialog")
             assert dialog.is_visible(),(engine,width,"dialog")
+            assert "¡La campaña ya comenzó!" in dialog.inner_text()
+            assert "Del 1 al 15" not in dialog.inner_text()
+            assert "no vigente" not in dialog.inner_text()
             assert dialog.locator(".launch-card").count()==5
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(engine,width,"campaign viewport overflow")
             assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth+1"),(engine,width,"campaign dialog overflow")
@@ -119,7 +121,7 @@ with sync_playwright() as p:
             page.screenshot(path=str(out/f"campana-{engine}-{width}.png"),animations="disabled")
             page.get_by_role("button",name="Cerrar promoción").click()
             assert not dialog.is_visible()
-            page.wait_for_function("localStorage.getItem('pulfrox:launch2027:closed')!==null")
+            page.wait_for_function("localStorage.getItem('pulfrox:launch2027:live-closed')!==null")
             page.reload()
             assert not page.locator("#launch-dialog").is_visible()
             assert page.locator("#novedades .launch-card").count()==5
