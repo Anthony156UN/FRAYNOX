@@ -79,3 +79,6 @@
 .launch-card:hover .launch-thumb img{transform:translate(var(--poster-x),var(--poster-y));filter:brightness(1.08)}
 .launch-thumb:after{background:linear-gradient(0deg,#0a08142e,transparent 35%)}
 @media(max-width:640px){.launch-card:last-child .launch-thumb img{width:auto;height:550%;max-width:none}}
+.fraynox-tiers .tier-price .launch-prices strong{color:#4ade80}
+.fraynox-tiers .tier-price .launch-prices del{color:#bab3c1}
+@media(min-width:991px) and (max-width:1150px){.launch-active nav{gap:18px;font-size:.9rem}}
