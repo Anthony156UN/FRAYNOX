@@ -104,7 +104,7 @@ html=f'''<!DOCTYPE html>
 <article class="tier featured">
 <div class="tier-number">02 / PLAN MENSUAL <span aria-hidden="true">◈</span></div>
 <h3>Mensual</h3><p>Landing básica administrada por PULFROX.</p>
-<div class="tier-price"><strong>Desde S/50 <small>/mes</small></strong><span>Configuración desde S/120 · primer pago S/170</span></div>
+<div class="tier-price"><strong>Desde S/50 <small>/mes</small></strong><span>Configuración inicial desde S/120 + S/50 al mes.<br>Ejemplo: S/170 al contratar (incluye el primer mes).</span></div>
 <ul><li>Mínimo 4 pagos mensuales: S/320 total de ejemplo</li><li>Dominio .com estándar, hosting y mantenimiento básico incluidos</li><li>Dominio a tu nombre</li><li>Archivos: S/80 entre meses 4 y 11; sin costo extra tras 12 pagos</li></ul>
 <a href="#contacto" class="btn primary" data-service="Página web básica" data-mode="Plan mensual" data-plan="Landing mensual">Cotizar plan mensual</a>
 </article>
