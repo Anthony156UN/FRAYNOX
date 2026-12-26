@@ -100,7 +100,7 @@ function direct(){
  all('.reach .fast,.floating').forEach(a=>a.href=w);
  one('#gmail-direct').href=g;one('#mail-direct').href=m;
 }
-service.onchange=mode.onchange=direct;
+service.onchange=mode.onchange=()=>{selectedPlan='';direct()};
 const params=new URLSearchParams(location.search),svc=params.get('servicio');
 if(Array.from(service.options).some(o=>o.value===svc))service.value=svc;
 direct();
@@ -145,7 +145,7 @@ function showNeeds(){
 type.onchange=showNeeds;goal.onchange=advise;
 one('#help').onclick=()=>{showNeeds();guide.showModal()};
 suggest.onclick=()=>{changeSelection(one('#recommend').textContent);guide.close()};
-all('dialog').forEach(d=>{
+all('#guide,#compose').forEach(d=>{
  one('.x',d).onclick=()=>d.close();
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
 });
@@ -229,6 +229,8 @@ paint();setMode();scrollUpdate();document.fonts.ready.then(queue);
 
 
 function pulfroxEstimate(s,m,pdf,count){
+ const launch=window.pulfroxLaunch?.estimate(s,m,pdf,count);
+ if(launch)return launch;
  if(s==='Menú digital PDF con QR')return (pdf==='double'?'S/70 · menú + carta PDF interactivos, pago único.':'S/50 · S/25 de adelanto y S/25 antes de entregar el PDF limpio; pago único.');
  if(!s)return 'Elige un servicio para estimar el costo.';
  if(s==='Página web básica'){
