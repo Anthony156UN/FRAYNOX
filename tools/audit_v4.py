@@ -14,6 +14,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     for width,height in [(320,568),(390,844),(844,390),(1024,600),(1440,900),(1920,1080)]:
         page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
+        page.add_init_script("Date.now=()=>Date.parse('2026-12-26T12:00:00-05:00')")
         page.goto(base);page.wait_for_timeout(200)
         page.add_script_tag(path=str(axe))
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width

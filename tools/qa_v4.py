@@ -19,6 +19,7 @@ with sync_playwright() as p:
             errors=[];bad=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
+            page.add_init_script("Date.now=()=>Date.parse('2026-12-26T12:00:00-05:00')")
             page.goto(base+"/index.html");page.wait_for_timeout(350)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(engine,width,"overflow")
             for sel in (".talk",".actions .fast",".actions .secondary",".reach .fast","#gmail-direct"):
@@ -92,11 +93,48 @@ with sync_playwright() as p:
         page.close()
         for demo in ("altura.html","menu-qr.html","basica.html","carta.html","web.html","catalogo.html"):
             page=browser.new_page(viewport={"width":390,"height":844})
+            page.add_init_script("Date.now=()=>Date.parse('2026-12-26T12:00:00-05:00')")
             assert page.goto(base+"/demos/ejemplos/"+demo).ok
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),demo
             page.locator('a[href*="?servicio="]').click()
             assert page.locator("#service").input_value()
             assert page.locator("#service").input_value() in unquote(page.locator(".reach .fast").get_attribute("href"))
+            page.close()
+        # Campaign-specific checks at representative desktop and mobile sizes.
+        for width in (320,390,1440):
+            page=browser.new_page(viewport={"width":width,"height":844})
+            errors=[];bad=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
+            page.add_init_script("Date.now=()=>Date.parse('2027-01-03T12:00:00-05:00')")
+            page.goto(base+"/index.html")
+            dialog=page.locator("#launch-dialog")
+            assert dialog.is_visible(),(engine,width,"dialog")
+            assert dialog.locator(".launch-card").count()==5
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(engine,width,"campaign viewport overflow")
+            assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth+1"),(engine,width,"campaign dialog overflow")
+            for link,price in zip(dialog.locator(".launch-card-link").all(),("S/40","S/55","S/90","S/120","S/120")):
+                href=unquote(link.get_attribute("href"))
+                assert "51902707751" in href and price in href
+            page.screenshot(path=str(out/f"campana-{engine}-{width}.png"),animations="disabled")
+            page.get_by_role("button",name="Cerrar promoción").click()
+            assert not dialog.is_visible()
+            page.wait_for_function("localStorage.getItem('pulfrox:launch2027:closed')!==null")
+            page.reload()
+            assert not page.locator("#launch-dialog").is_visible()
+            assert page.locator("#novedades .launch-card").count()==5
+            page.locator("#service").select_option("Página web básica")
+            page.locator("#mode").select_option("Pago único")
+            assert "desde S/120" in page.locator("#quote-estimate").inner_text()
+            page.locator("#mode").select_option("Plan mensual")
+            assert all(x in page.locator("#quote-estimate").inner_text() for x in ("S/50/mes","S/170","S/320"))
+            page.locator("#service").select_option("Menú digital PDF con QR")
+            assert "S/40" in page.locator("#quote-estimate").inner_text()
+            page.locator("#quote-pdf").select_option("double")
+            assert "S/55" in page.locator("#quote-estimate").inner_text()
+            assert not errors,(engine,width,errors)
+            assert not bad,(engine,width,bad)
+            results.append({"engine":engine,"width":width,"campaign":True,"passed":True})
             page.close()
         browser.close()
 assert (ROOT/"demos/ejemplos/menu-demo.pdf").read_bytes().startswith(b"%PDF-")
