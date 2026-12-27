@@ -24,14 +24,13 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(engine,width,"overflow")
             for sel in (".talk",".actions .fast",".actions .secondary",".reach .fast","#gmail-direct"):
                 assert page.locator(sel).is_visible(),(engine,width,sel)
-            assert page.locator("[data-service-card]").count()==6
+            assert page.locator("[data-service-card]").count()==7
             assert page.locator("#quote-extra").count()==0
-            plan_terms=page.locator(".tier-bottom").inner_text()
+            plan_terms=page.locator(".tier-bottom").text_content()
             assert all(t in plan_terms for t in ("Antes de 4 mensualidades", "De 4 a 11 mensualidades pagadas", "S/80 adicionales", "Desde 12 mensualidades pagadas", "sin anualidad aparte"))
             assert page.locator(".tier-bottom a").get_attribute("data-mode")=="Plan mensual"
             assert page.locator("text=Próximamente incorporaremos funciones avanzadas").count()==1
-            assert page.locator(".services .textlink").count()==5
-            page.locator('[data-tab="3"]').click()
+            assert page.locator(".services .textlink").count()==6
             page.locator('.services [data-service="Catálogo digital"]').click()
             assert page.locator("#service").input_value()=="Catálogo digital"
             assert "Catálogo digital" in unquote(page.locator(".reach .fast").get_attribute("href"))
@@ -124,7 +123,12 @@ with sync_playwright() as p:
             page.wait_for_function("localStorage.getItem('pulfrox:launch2027:live-closed')!==null")
             page.reload()
             assert not page.locator("#launch-dialog").is_visible()
-            assert page.locator("#novedades .launch-card").count()==5
+            assert page.locator("#servicios .service-tile:has(.launch-prices)").count()==5
+            assert page.locator("#novedades").count()==1
+            assert page.locator("#real-projects").is_hidden()
+            page.locator("#servicios").scroll_into_view_if_needed()
+            page.screenshot(path=str(out/f"catalogo-{engine}-{width}.png"),animations="disabled")
+            assert page.locator("main > section").count()==7
             page.locator("#service").select_option("Página web básica")
             page.locator("#mode").select_option("Pago único")
             assert "desde S/120" in page.locator("#quote-estimate").inner_text()
