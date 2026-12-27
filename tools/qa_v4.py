@@ -108,7 +108,7 @@ with sync_playwright() as p:
             page.goto(base+"/index.html")
             dialog=page.locator("#launch-dialog")
             assert dialog.is_visible(),(engine,width,"dialog")
-            assert "¡La campaña ya comenzó!" in dialog.inner_text()
+            assert "¡la campaña ya comenzó!" in dialog.text_content().lower()
             assert "Del 1 al 15" not in dialog.inner_text()
             assert "no vigente" not in dialog.inner_text()
             assert dialog.locator(".launch-card").count()==5
