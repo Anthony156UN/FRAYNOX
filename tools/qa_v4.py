@@ -87,6 +87,19 @@ with sync_playwright() as p:
             assert "altura.html" in page.locator(".piece:visible").get_attribute("href")
             page.locator("#motion").click()
             assert page.locator("#motion").get_attribute("aria-pressed")=="false"
+            # The PDF + QR example is designed for mobile, even on desktop hosts.
+            page.locator('[data-project="0"]').click()
+            page.locator('[data-format="desktop"]').click()
+            assert page.locator('[data-format="desktop"]').is_visible()
+            page.locator('[data-project="5"]').click()
+            assert page.locator('[data-format="desktop"]').is_hidden()
+            assert page.locator('[data-format="mobile"]').get_attribute("aria-pressed")=="true"
+            assert "mobile" in page.locator("#viewer").get_attribute("class")
+            assert "menu-qr.html" in page.locator("#viewer iframe").get_attribute("src")
+            page.locator('[data-project="1"]').click()
+            assert page.locator('[data-format="desktop"]').is_visible()
+            assert page.locator('[data-format="desktop"]').get_attribute("aria-pressed")=="true"
+            assert "mobile" not in page.locator("#viewer").get_attribute("class")
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             results.append({"engine":engine,"width":width,"passed":True})

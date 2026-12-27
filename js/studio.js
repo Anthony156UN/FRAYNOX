@@ -54,7 +54,18 @@ stage.addEventListener('pointermove',e=>{
 stage.addEventListener('pointerleave',()=>setDepth());
 const serviceCards=all('[data-service-card]');
 const projectButtons=all('[data-project]'), works=all('.work'), formats=all('[data-format]'),viewer=one('#viewer');
-let currentProject=0,phone=false,hasPreview=false;
+let currentProject=0,phone=false,preferredPhone=false,hasPreview=false;
+const mobileOnly=()=>one('a',works[currentProject]).getAttribute('href').endsWith('/menu-qr.html');
+function applyProjectFormat(){
+ const onlyMobile=mobileOnly();
+ phone=onlyMobile||preferredPhone;
+ viewer.classList.toggle('mobile',phone);
+ formats.forEach(el=>{
+  el.hidden=onlyMobile&&el.dataset.format==='desktop';
+  el.setAttribute('aria-pressed',String(el.dataset.format===(phone?'mobile':'desktop')));
+ });
+ resizeFrame();
+}
 function resizeFrame(){
  const frame=one('iframe',viewer);if(!frame||!viewer.clientWidth)return;
  const width=phone?390:1240,s=viewer.clientWidth/width;
@@ -72,13 +83,15 @@ function chooseProject(index,load=true){
  currentProject=index;
  works.forEach((a,i)=>a.hidden=i!==index);
  projectButtons.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===index));
+ applyProjectFormat();
  if(load)preview();
 }
 chooseProject(0,false);
 projectButtons.forEach((b,i)=>b.onclick=()=>chooseProject(i));
-formats.forEach((b,i)=>b.onclick=()=>{
- phone=i===1;viewer.classList.toggle('mobile',phone);
- formats.forEach((el,num)=>el.setAttribute('aria-pressed',num===i));resizeFrame();
+formats.forEach(b=>b.onclick=()=>{
+ if(mobileOnly())return;
+ preferredPhone=b.dataset.format==='mobile';
+ applyProjectFormat();
 });
 if('ResizeObserver' in window)new ResizeObserver(resizeFrame).observe(viewer);
 if('IntersectionObserver' in window){
