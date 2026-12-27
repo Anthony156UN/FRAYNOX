@@ -268,3 +268,16 @@ footer>div{gap:18px;font-size:.88rem}}
 
 /* PULFROX: identidad y cotizador, sin modificar efectos anteriores. */
 .brand img{width:1.85em;height:1.85em;object-fit:contain;border-radius:25%}.mascot img{aspect-ratio:1;object-fit:contain;border-radius:18%}.pulfrox-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.pulfrox-fields input{color:inherit;background:#18131f;border:1px solid #483653;padding:10px;width:100%;border-radius:8px;font:inherit}.pulfrox-estimate{padding:15px;border:1px solid #9b6acd;background:#1c142d;border-radius:12px;line-height:1.55;margin:10px 0;color:#f2e9ff}.pulfrox-fields [hidden]{display:none!important}@media(max-width:560px){.pulfrox-fields{grid-template-columns:1fr}.brand{white-space:nowrap}}
+
+
+/* PULFROX Burgers: representative preview of the approved restaurant demo */
+.composition.burger-preview{background:#7236d6}
+.composition.burger-preview:after{background:none}
+.composition.burger-preview img{inset:19% 5% auto auto;width:48%;height:72%;object-fit:contain;object-position:center;background:#fff;border-radius:2cqw}
+.composition.burger-preview .arttitle{top:38%;font-family:DM,sans-serif;font-weight:850;color:#fff;text-shadow:none;font-size:7.4cqw}
+.composition.burger-preview .arttitle em{font-style:normal;color:#e7d8ff}
+.composition.burger-preview .artbar{width:87%;text-shadow:none}
+:is(.handset,.pocket) .composition.burger-preview img{inset:18% 12% auto;width:76%;height:43%;border-radius:5cqw}
+:is(.handset,.pocket) .composition.burger-preview .arttitle{top:auto;bottom:11%;font-size:13cqw;left:9%}
+:is(.handset,.pocket) .composition.burger-preview .arttitle small{margin-top:4cqw;padding:3cqw 5cqw}
+.service-tile[data-service-card="2"] .service-thumb img{object-fit:contain;background:#fff}

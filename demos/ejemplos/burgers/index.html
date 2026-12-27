@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PULFROX Burgers: demostración de carta web interactiva de PULFROX Estudio Digital.">
+<title>PULFROX Burgers | Carta de demostración</title>
+<link rel="icon" href="assets/logo.webp"><link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script src="scene.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inicio">Ir al contenido</a>
+<header class="header">
+<div class="nav-shell wrap">
+<a class="brand" href="#inicio" aria-label="PULFROX Burgers, inicio"><img src="assets/logo.webp" alt="" width="48" height="48"><span><strong>PULFROX</strong><small>BURGERS</small></span></a>
+<nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#demo-ingredientes" id="nav-ingredients">Ingredientes</a><a href="#menu">Menú</a><a href="#nosotros">Nosotros</a></nav>
+<button class="cart-trigger" type="button" id="open-cart" aria-label="Abrir pedido, 0 productos">Mi pedido <span id="cart-count">0</span></button>
+</div>
+</header>
+<main>
+<section id="inicio" class="experience" aria-labelledby="hero-title">
+<div class="hero-shell">
+<div class="experience-panel">
+<div class="scene-intro">
+<p class="eyebrow">Hamburguesa especial</p>
+<h1 id="hero-title">DOBLE<br><em>SABOR.</em></h1>
+<p class="intro-text">Pan brioche, doble carne y cheddar. Descubre cada ingrediente y elige tu próxima favorita.</p>
+<div class="hero-actions"><a class="button white" href="#menu">Ver menú <span aria-hidden="true">↗</span></a><a href="#demo-ingredientes" class="scene-toggle">Ver ingredientes <span aria-hidden="true">↓</span></a></div>
+
+</div>
+<div class="scene-visual">
+<div class="stage-typography" aria-hidden="true">BURGERS</div>
+<div id="hero-burger" class="burger-stage" role="img" aria-label="Hamburguesa especial de doble carne montada con siete capas fotográficas">
+<div class="stage-shadow" aria-hidden="true"></div>
+<div class="ingredient-layer" style="--w:48%;--cy:27%;--ey:9%;--index:7;--ratio:746/408;--sy:1;--es:0.57;--iw:137.2654%;--ih:250.9804%;--ix:-18.4987%;--iy:-61.7647%;" data-layer="0"><img src="assets/ingredientes/01-pan-superior.webp" alt="" width="1024" height="1024" decoding="async"></div><div class="ingredient-layer" style="--w:52%;--cy:40%;--ey:23%;--index:6;--ratio:812/236;--sy:1;--es:0.57;--iw:126.1084%;--ih:433.8983%;--ix:-12.8079%;--iy:-166.5254%;" data-layer="1"><img src="assets/ingredientes/02-lechuga.webp" alt="" width="1024" height="1024" decoding="async"></div><div class="ingredient-layer" style="--w:51%;--cy:45%;--ey:35%;--index:5;--ratio:802/303;--sy:1;--es:0.57;--iw:127.6808%;--ih:337.9538%;--ix:-13.8404%;--iy:-119.8020%;" data-layer="2"><img src="assets/ingredientes/03-tomate.webp" alt="" width="1024" height="1024" decoding="async"></div><div class="ingredient-layer" style="--w:47%;--cy:51%;--ey:47%;--index:4;--ratio:699/252;--sy:1;--es:0.57;--iw:146.4950%;--ih:406.3492%;--ix:-23.1760%;--iy:-171.0317%;" data-layer="3"><img src="assets/ingredientes/04-cheddar.webp" alt="" width="1024" height="1024" decoding="async"></div><div class="ingredient-layer" style="--w:48%;--cy:62%;--ey:60%;--index:3;--ratio:740/484;--sy:1;--es:0.57;--iw:138.3784%;--ih:211.5702%;--ix:-19.0541%;--iy:-63.0165%;" data-layer="4"><img src="assets/ingredientes/05-doble-carne.webp" alt="" width="1024" height="1024" decoding="async"></div><div class="ingredient-layer" style="--w:42%;--cy:73%;--ey:76%;--index:2;--ratio:769/441;--sy:0.42;--es:0.57;--iw:133.1599%;--ih:232.1995%;--ix:-16.5150%;--iy:-70.9751%;" data-layer="5"><img src="assets/ingredientes/06-salsa.webp" alt="" width="1024" height="1024" decoding="async"></div><div class="ingredient-layer" style="--w:48%;--cy:79%;--ey:90%;--index:1;--ratio:756/425;--sy:1;--es:0.57;--iw:135.4497%;--ih:240.9412%;--ix:-17.8571%;--iy:-72.4706%;" data-layer="6"><img src="assets/ingredientes/07-pan-inferior.webp" alt="" width="1024" height="1024" decoding="async"></div>
+</div>
+<div class="scene-footer"><span>Hamburguesa especial</span><span>Descubre sus capas <span aria-hidden="true">↓</span></span></div>
+</div>
+</div></div>
+</section>
+<section class="ingredient-section wrap" id="demo-ingredientes" aria-labelledby="ingredients-title">
+<div class="ingredient-layout">
+<div class="ingredients-copy"><p class="eyebrow">Nuestros ingredientes</p><h2 id="ingredients-title">Cada capa<br><span>cuenta.</span></h2><p>Descubre lo que hace especial nuestra hamburguesa, desde el pan tostado hasta el último toque de salsa.</p><button id="replay-ingredients" class="button primary" type="button" aria-controls="burger-stage">Ver animación <span aria-hidden="true">↻</span></button></div>
+<div class="ingredients-theater"><div id="burger-stage" class="burger-stage ingredients-stage" role="group" aria-label="Animación de separación de los ingredientes"><div class="stage-shadow" aria-hidden="true"></div><button class="ingredient-label left" style="--ey:9%" data-ingredient="0" data-detail="Dorado, suave y con ajonjolí." type="button" tabindex="-1" aria-hidden="true" aria-pressed="false">Pan brioche</button><button class="ingredient-label right" style="--ey:23%" data-ingredient="1" data-detail="Fresca, con textura crujiente." type="button" tabindex="-1" aria-hidden="true" aria-pressed="false">Lechuga</button><button class="ingredient-label left" style="--ey:35%" data-ingredient="2" data-detail="Rodajas jugosas que aportan frescura." type="button" tabindex="-1" aria-hidden="true" aria-pressed="false">Tomate</button><button class="ingredient-label right" style="--ey:47%" data-ingredient="3" data-detail="Fundido sobre la carne a la parrilla." type="button" tabindex="-1" aria-hidden="true" aria-pressed="false">Queso cheddar</button><button class="ingredient-label left" style="--ey:60%" data-ingredient="4" data-detail="Dos piezas de carne a la parrilla." type="button" tabindex="-1" aria-hidden="true" aria-pressed="false">Doble carne</button><button class="ingredient-label right" style="--ey:76%" data-ingredient="5" data-detail="El toque cremoso de nuestra especial." type="button" tabindex="-1" aria-hidden="true" aria-pressed="false">Salsa de la casa</button><button class="ingredient-label left" style="--ey:90%" data-ingredient="6" data-detail="La base dorada de cada hamburguesa." type="button" tabindex="-1" aria-hidden="true" aria-pressed="false">Pan tostado</button></div><div class="ingredient-stage-caption"><span>La especial</span><span id="scene-state">Hamburguesa completa</span></div></div>
+<div class="ingredient-detail" id="ingredient-detail" aria-live="polite"><strong id="ingredient-name">Siete capas, mucho sabor.</strong><p id="ingredient-description">Las etiquetas estarán disponibles cuando se separen los ingredientes.</p></div>
+</div>
+<noscript>La animación necesita JavaScript. Ingredientes: pan brioche, lechuga, tomate, queso cheddar, doble carne, salsa y pan tostado.</noscript>
+</section>
+<section id="menu" class="menu-section"><div class="wrap">
+<div class="section-heading"><div><p class="eyebrow">Nuestra carta</p><h2>Elige tu <span>favorita.</span></h2></div><p>Clásicas que nunca fallan.<br>Precios ilustrativos de demostración.</p></div>
+<div class="menu-grid">
+<article class="product"><div class="product-photo"><img src="assets/burger-clasica.webp" alt="Hamburguesa clásica con lechuga, tomate y cheddar" width="2048" height="2048" loading="lazy"></div><div class="product-info"><h3>La Clásica</h3><p>Carne a la parrilla, cheddar, lechuga, tomate y salsa de la casa.</p><div class="product-bottom"><strong>S/ 15.00</strong><button class="add" data-add="clasica" type="button" aria-label="Añadir La Clásica">Añadir <span aria-hidden="true">+</span></button></div></div></article>
+<article class="product"><div class="product-photo"><img src="assets/burger-doble.webp" alt="Hamburguesa con doble carne y doble queso cheddar" width="2048" height="2048" loading="lazy"></div><div class="product-info"><h3>Doble Cheddar</h3><p>Doble carne, doble cheddar fundido y nuestro pan brioche.</p><div class="product-bottom"><strong>S/ 20.00</strong><button class="add" data-add="doble" type="button" aria-label="Añadir Doble Cheddar">Añadir <span aria-hidden="true">+</span></button></div></div></article>
+<article class="product"><div class="product-photo"><img src="assets/burger-bbq.webp" alt="Hamburguesa con bacon, queso y salsa barbecue" width="2048" height="2048" loading="lazy"></div><div class="product-info"><h3>BBQ Bacon</h3><p>Carne jugosa, bacon crujiente, cheddar y salsa BBQ.</p><div class="product-bottom"><strong>S/ 22.00</strong><button class="add" data-add="bbq" type="button" aria-label="Añadir BBQ Bacon">Añadir <span aria-hidden="true">+</span></button></div></div></article>
+</div>
+</div></section>
+<section class="feature wrap" aria-labelledby="feature-title"><div class="feature-photo"><img src="assets/burger-principal.webp" alt="Hamburguesa especial completa con doble carne, cheddar y vegetales" width="1024" height="1024" loading="lazy"></div><div class="feature-copy"><p class="eyebrow">La especial</p><h2 id="feature-title">El doble de <span>lo bueno.</span></h2><p>Dos piezas de carne, cheddar fundido, tomate, lechuga y salsa de la casa. Una combinación con mucho sabor en cada mordida.</p><a class="button primary" href="#menu">Explora el menú <span aria-hidden="true">↗</span></a></div></section>
+<section id="nosotros" class="about wrap"><div class="about-photo"><img src="assets/restaurante.webp" alt="Interior ilustrativo del restaurante PULFROX Burgers" width="2048" height="1152" loading="lazy"></div><div class="about-copy"><p class="eyebrow">Nuestra propuesta</p><h2>Buen sabor.<br><span>Sin complicaciones.</span></h2><p>Una carta pensada para que elegir tu próxima hamburguesa sea tan sencillo como disfrutarla. Descubre los sabores, arma tu pedido y revisa el total desde tu celular.</p><a href="#menu" class="button secondary">Explorar la carta <span aria-hidden="true">↗</span></a></div></section>
+<section class="demo-banner"><div class="wrap"><div><h2>¿Te imaginas tu negocio así?</h2><p>Esta es una demostración ficticia creada por PULFROX Estudio Digital.</p></div><a class="button white" href="https://anthony156un.github.io/FRAYNOX/">Volver al estudio <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#inicio"><img src="assets/logo.webp" alt="" width="38" height="38"><span><strong>PULFROX</strong><small>BURGERS</small></span></a><p>Demostración de menú web · No se realizan pedidos reales.</p><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog id="cart-dialog" aria-labelledby="cart-title"><div class="drawer"><div class="drawer-header"><div><p class="eyebrow">Demostración</p><h2 id="cart-title">Mi pedido</h2></div><button id="close-cart" class="close" type="button" aria-label="Cerrar pedido">×</button></div><div id="cart-items" class="cart-items"></div><div class="drawer-footer"><div class="total"><span>Total estimado</span><strong id="cart-total">S/ 0.00</strong></div><p class="cart-note">Pedido simulado. No se envía ni se realiza ningún cobro.</p><button id="keep-shopping" class="button primary" type="button">Seguir explorando</button><button id="clear-cart" class="clear" type="button">Vaciar pedido</button></div></div></dialog>
+<div id="toast" role="status" aria-live="polite" class="toast"></div>
+</body></html>
