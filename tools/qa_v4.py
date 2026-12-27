@@ -76,7 +76,7 @@ with sync_playwright() as p:
             assert page.locator("#motion").get_attribute("aria-pressed")=="true"
             page.locator('[data-to="0"]').click()
             page.locator('[data-step="1"]').click()
-            assert "carta.html" in page.locator(".piece:visible").get_attribute("href")
+            assert "burgers/index.html" in page.locator(".piece:visible").get_attribute("href")
             assert page.locator(".piece").count()==4 and page.locator("[data-to]").count()==4
             assert "Cartas digitales" in page.locator(".piece:visible .scene-category").inner_text()
             page.locator('[data-step="1"]').click()
@@ -100,6 +100,8 @@ with sync_playwright() as p:
             assert page.locator('[data-format="desktop"]').is_visible()
             assert page.locator('[data-format="desktop"]').get_attribute("aria-pressed")=="true"
             assert "mobile" not in page.locator("#viewer").get_attribute("class")
+            assert "burgers/index.html" in page.locator("#viewer iframe").get_attribute("src")
+            assert page.locator(".work:visible a[href=\"demos/ejemplos/carta.html\"]").is_visible()
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             results.append({"engine":engine,"width":width,"passed":True})
@@ -125,6 +127,33 @@ with sync_playwright() as p:
             page.locator('a[href*="?servicio="]').click()
             assert page.locator("#service").input_value()
             assert page.locator("#service").input_value() in unquote(page.locator(".reach .fast").get_attribute("href"))
+            page.close()
+        # Approved Burgers demo: static hero, autonomous reveal, labels and local cart.
+        for width in (390,1440):
+            page=browser.new_page(viewport={"width":width,"height":844})
+            errors=[];bad=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
+            assert page.goto(base+"/demos/ejemplos/burgers/index.html").ok
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            assert page.locator("#hero-burger .ingredient-layer").count()==7
+            assert page.locator("#burger-stage .ingredient-layer").count()==7
+            page.locator("#burger-stage").scroll_into_view_if_needed()
+            page.wait_for_function("document.querySelector('#burger-stage').classList.contains('show-labels')",timeout=8000)
+            assert not page.locator("#hero-burger").evaluate("e=>e.classList.contains('is-exploded')")
+            assert page.locator("#burger-stage .ingredient-label[aria-hidden=false]").count()==7
+            page.locator("#burger-stage [data-ingredient='2']").click()
+            assert "Tomate" in page.locator("#ingredient-name").inner_text()
+            page.locator("#replay-ingredients").click()
+            page.wait_for_function("document.querySelector('#burger-stage').classList.contains('show-labels')",timeout=8000)
+            page.locator("[data-add=clasica]").click()
+            page.locator("[data-add=doble]").click()
+            page.locator("#open-cart").click()
+            assert page.locator("#cart-total").inner_text()=="S/ 35.00"
+            page.locator("#clear-cart").click()
+            assert page.locator("#cart-total").inner_text()=="S/ 0.00"
+            assert not errors,(engine,width,errors)
+            assert not bad,(engine,width,bad)
             page.close()
         # Campaign-specific checks at representative desktop and mobile sizes.
         for width in (320,390,1440):
