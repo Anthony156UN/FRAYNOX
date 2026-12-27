@@ -78,3 +78,10 @@ details.tier-bottom .btn{margin-top:15px;width:max-content;max-width:100%}
 }
 @media(max-width:350px){.services.service-catalog .service-tile:not(.service-support){grid-template-columns:90px minmax(0,1fr)}.service-tile-body{padding:10px}.service-tile-body .btn.small{padding-inline:9px}.service-tile-body .row{gap:5px}}
 @media(prefers-reduced-motion:reduce){.services.service-catalog .service-tile{transform:none!important;transition:none!important}}
+
+
+/* A visible service label makes each hero scene commercially recognizable. */
+.scene-category{position:absolute;z-index:3;top:0;left:7%;display:inline-flex;align-items:center;gap:.45em;color:#f5ebff;font-size:clamp(.74rem,1.2vw,.95rem);font-weight:680;line-height:1.25;padding:7px 12px;border:1px solid #ae87e95c;background:#160f24df;border-radius:999px;box-shadow:0 4px 18px #07050a50;pointer-events:none}
+.scene-category small{color:#c7aedb;font-size:.85em;font-weight:500}
+@media(max-width:780px){.scene-category{font-size:.72rem;padding:5px 9px;left:7%;top:-1%}.controls{gap:8px}.dots button{min-width:20px}}
+@media(max-width:350px){.controls{gap:6px}.dots button{min-width:18px}.dots button[aria-pressed=true] span{width:25px}}

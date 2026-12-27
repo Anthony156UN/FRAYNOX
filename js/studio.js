@@ -12,14 +12,27 @@ document.addEventListener('focusin',e=>{if(!one('header').contains(e.target))sho
 const media=matchMedia('(prefers-reduced-motion: reduce)'),motion=one('#motion'),exhibit=one('.exhibit'),stage=one('.stage');
 let quiet=media.matches,slide=0,active=-1;
 const pieces=all('.piece'),slides=all('[data-to]');
-function selectSlide(index){
+let lastSlideChange=Date.now();
+function selectSlide(index,announce=true){
+ lastSlideChange=Date.now();
  slide=(index+pieces.length)%pieces.length;
  pieces.forEach((p,i)=>p.hidden=i!==slide);
  slides.forEach((b,i)=>b.setAttribute('aria-pressed',i===slide));
- one('#playing').textContent=pieces[slide].getAttribute('aria-label');
+ const status=one('#playing');status.setAttribute('aria-live',announce?'polite':'off');
+ status.textContent=pieces[slide].getAttribute('aria-label');
 }
 all('[data-step]').forEach(b=>b.onclick=()=>selectSlide(slide+Number(b.dataset.step)));
 slides.forEach((b,i)=>b.onclick=()=>selectSlide(i));
+// Keep the offer and main buttons still; rotate only the product showcase.
+setInterval(()=>{
+ const rect=exhibit.getBoundingClientRect();
+ const visible=rect.bottom>0&&rect.top<innerHeight;
+ if(quiet||document.hidden||!visible||exhibit.matches(':hover')||exhibit.contains(document.activeElement)||document.querySelector('dialog[open]')){
+   lastSlideChange=Date.now();return;
+ }
+ if(Date.now()-lastSlideChange>=7000)selectSlide(slide+1,false);
+},500);
+
 exhibit.addEventListener('keydown',e=>{
  const dir=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
  if(dir){e.preventDefault();selectSlide(slide+dir);if(stage.contains(e.target))pieces[slide].focus({preventScroll:true})}
@@ -207,7 +220,7 @@ function scrollUpdate(){
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(scrollUpdate)}}
 function setMode(){
- page.classList.toggle('quiet',quiet);setDepth();
+ page.classList.toggle('quiet',quiet);lastSlideChange=Date.now();setDepth();
  motion.title=quiet?'Activar animaciones':'Pausar animaciones';
  motion.setAttribute('aria-label',motion.title);motion.setAttribute('aria-pressed',quiet);queue()
 }
@@ -254,3 +267,4 @@ window.pulfroxSummary=()=>{
 [service,mode,quoteBusiness,quotePdf,quoteCount,quoteContent,quoteDomain].forEach(el=>el.addEventListener('change',()=>{refreshPulfroxQuote();direct()}));
 form.addEventListener('reset',()=>setTimeout(()=>{selectedPlan='';refreshPulfroxQuote();direct()},0));
 refreshPulfroxQuote();
+

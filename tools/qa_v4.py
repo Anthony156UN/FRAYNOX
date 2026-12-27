@@ -77,6 +77,14 @@ with sync_playwright() as p:
             page.locator('[data-to="0"]').click()
             page.locator('[data-step="1"]').click()
             assert "carta.html" in page.locator(".piece:visible").get_attribute("href")
+            assert page.locator(".piece").count()==4 and page.locator("[data-to]").count()==4
+            assert "Cartas digitales" in page.locator(".piece:visible .scene-category").inner_text()
+            page.locator('[data-step="1"]').click()
+            assert "catalogo.html" in page.locator(".piece:visible").get_attribute("href")
+            page.locator('[data-step="1"]').click()
+            assert "web.html" in page.locator(".piece:visible").get_attribute("href")
+            page.locator('[data-step="1"]').click()
+            assert "altura.html" in page.locator(".piece:visible").get_attribute("href")
             page.locator("#motion").click()
             assert page.locator("#motion").get_attribute("aria-pressed")=="false"
             assert not errors,(engine,width,errors)
@@ -161,3 +169,4 @@ with sync_playwright() as p:
 assert (ROOT/"demos/ejemplos/menu-demo.pdf").read_bytes().startswith(b"%PDF-")
 (out/"results.json").write_text(json.dumps(results,indent=2))
 print(json.dumps(results))
+

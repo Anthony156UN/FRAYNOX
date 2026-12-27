@@ -47,9 +47,9 @@ def front(n):
  return f'''<div class="composition pic-{n}"><img src="img/demos/{demos[n][-1]}" alt="" draggable="false" {"fetchpriority='high'" if n==0 else "loading='lazy'"}>
  <div class="artbar"><b>{brand}</b><span>{nav}</span><i></i></div>
  <div class="arttitle">{head}<small>{cta}</small></div><div class="artfoot"><span></span><span></span><span></span></div></div>'''
-scene_labels=["ALTURA Expediciones Nosotros Contacto Explora los Andes. Ver expediciones. Abrir demostración de Altura","Mesa & Sabor Carta Nosotros Ubicación Sabores para compartir. Explorar la carta. Abrir demostración de Mesa & Sabor","Horizonte Estudio Proyectos Contacto Espacios para vivir. Ver proyectos. Abrir demostración de Estudio Horizonte"]
+hero_scenes=[(0,"Páginas web"),(1,"Cartas digitales"),(3,"Catálogos digitales"),(2,"Webs empresariales")]
 def scenes():
- return ''.join(f'<a class="piece" href="{demo_url(n)}" aria-label="{escape(scene_labels[n])}" {"" if not n else "hidden"}><div class="motion" aria-hidden="true"><div class="pane back"></div><div class="pane middle"></div><div class="monitor"><div class="bar"><div></div><span></span><i></i></div><div class="desktop">{front(n)}</div></div><div class="handset"><div class="glass"><div class="notch"></div>{front(n)}<i class="swipe"></i></div></div></div></a>' for n in range(3))
+ return ''.join(f'<a class="piece" href="{demo_url(n)}" aria-label="{escape(category)}: abrir demostración de {escape(demos[n][1])}" {"" if n==hero_scenes[0][0] else "hidden"}><span class="scene-category">{escape(category)} <span aria-hidden="true">·</span> <small>Demo</small></span><div class="motion" aria-hidden="true"><div class="pane back"></div><div class="pane middle"></div><div class="monitor"><div class="bar"><div></div><span></span><i></i></div><div class="desktop">{front(n)}</div></div><div class="handset"><div class="glass"><div class="notch"></div>{front(n)}<i class="swipe"></i></div></div></div></a>' for n,category in hero_scenes)
 def kicker(title):return '<p class="kicker">'+ic('spark')+title+'</p>'
 def quote_link(service='',title='Cotizar proyecto',mode='',custom='secondary'):
  return '<a href="#contacto" class="btn '+custom+'" data-service="'+service+'" data-mode="'+mode+'">'+title+'</a>'
@@ -76,18 +76,18 @@ html=f'''<!DOCTYPE html>
 <title>PULFROX Estudio Digital · Diseño web en Perú</title><meta name="description" content="Diseñamos páginas web, cartas y catálogos digitales en Perú. Explora las demos de PULFROX y cotiza tu proyecto.">
 <link rel="canonical" href="https://anthony156un.github.io/FRAYNOX/"><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="PULFROX Estudio Digital"><meta property="og:title" content="PULFROX Estudio Digital"><meta property="og:description" content="Páginas web, cartas digitales y catálogos para que tu negocio tenga presencia digital."><meta property="og:url" content="https://anthony156un.github.io/FRAYNOX/"><meta property="og:image" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r4.jpg"><meta property="og:image:secure_url" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Logotipo de PULFROX: pulpo pixelado morado con ojos blancos"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="PULFROX Estudio Digital"><meta name="twitter:description" content="Páginas web, cartas digitales y catálogos para tu negocio."><meta name="twitter:image" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r4.jpg"><meta name="twitter:image:alt" content="Pulpo pixelado morado de PULFROX">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/mascot/pulfrox-favicon-r4.svg"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-wght-normal.woff2" crossorigin><link rel="preload" as="image" href="img/demos/andes.webp">
-<link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/campaign.css"><link rel="stylesheet" href="css/refinement.css?v=1"><script defer src="js/campaign.js?v=refinement1"></script><script defer src="js/studio.js"></script><script defer src="js/portfolio.js"></script>
+<link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/campaign.css"><link rel="stylesheet" href="css/refinement.css?v=2"><script defer src="js/campaign.js?v=refinement1"></script><script defer src="js/studio.js?v=2"></script><script defer src="js/portfolio.js"></script>
 </head><body>
 <a class="skip" href="#servicios">Saltar a servicios</a>
 <header><div class="shell top">{logo()}<nav id="nav" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#planes">Planes</a><a href="#estudio">Nosotros</a></nav><div class="top-actions"><a class="talk" href="#contacto">{ic('chat')}Hablemos</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">{ic('menu')}{ic('x')}</button></div></div></header>
 <main>
 <section id="inicio" aria-label="Inicio"><canvas aria-hidden="true" id="aurora"></canvas><div class="shell intro"><div class="intro-copy">
 {kicker("Ideas que nunca duermen")}<h1><span>Tu negocio</span> <span>en otra</span> <strong>dimensión.</strong></h1>
-<p class="lead">Diseñamos páginas web, cartas y catálogos digitales que acercan tu negocio a más clientes.</p>
+<p class="lead">Diseñamos páginas web, cartas digitales y catálogos que acercan tu negocio a más clientes.</p>
 <div class="actions">{primary}<a class="btn secondary" href="#portafolio">{ic('grid')}Ver proyectos</a></div></div>
 <div class="exhibit" role="group" aria-label="Demostraciones destacadas"><div class="stage">{scenes()}</div>
 <div class="controls js-only"><button aria-label="Proyecto anterior" data-step="-1">{ic("left")}</button>
-<div class="dots">{''.join(f'<button data-to="{i}" aria-pressed="{"false" if i else "true"}" aria-label="Mostrar {escape(demos[i][1])}"><span></span></button>' for i in range(3))}</div>
+<div class="dots">{''.join(f'<button data-to="{i}" aria-pressed="{"false" if i else "true"}" aria-label="Mostrar {escape(category)}"><span></span></button>' for i,(_,category) in enumerate(hero_scenes))}</div>
 <button aria-label="Proyecto siguiente" data-step="1">{ic("right")}</button>
 <button id="motion" aria-label="Pausar animaciones" aria-pressed="false" title="Pausar animaciones">{ic('pause')}{ic('play')}</button></div><span id="playing" class="sr" aria-live="polite"></span></div></div></section>
 <section id="servicios" class="section shell service-section" aria-labelledby="services-title"><div id="novedades" class="service-anchor"></div><div class="service-heading"><div>{kicker('Servicios y ofertas')}<h2 id="services-title">¿Qué necesita <em>tu negocio?</em></h2><p>Elige el servicio que mejor se adapta a ti.</p></div><button id="help" class="btn secondary small js-only">{ic('compass')}Ayúdame a elegir</button></div>
@@ -158,3 +158,4 @@ html=f'''<!DOCTYPE html>
 <a id="send-gmail" class="btn small secondary" target="_blank" rel="noopener noreferrer">{ic('mail')}Gmail</a><a class="textlink" id="send-mail">Otro correo</a><button class="linkicon" id="copy">{ic('copy')}Copiar</button></div></div></dialog>
 </body></html>'''
 (out/'index.html').write_text(html)
+
