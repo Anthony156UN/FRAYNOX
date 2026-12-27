@@ -24,14 +24,13 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(engine,width,"overflow")
             for sel in (".talk",".actions .fast",".actions .secondary",".reach .fast","#gmail-direct"):
                 assert page.locator(sel).is_visible(),(engine,width,sel)
-            assert page.locator("[data-service-card]").count()==6
+            assert page.locator("[data-service-card]").count()==7
             assert page.locator("#quote-extra").count()==0
-            plan_terms=page.locator(".tier-bottom").inner_text()
+            plan_terms=page.locator(".tier-bottom").text_content()
             assert all(t in plan_terms for t in ("Antes de 4 mensualidades", "De 4 a 11 mensualidades pagadas", "S/80 adicionales", "Desde 12 mensualidades pagadas", "sin anualidad aparte"))
             assert page.locator(".tier-bottom a").get_attribute("data-mode")=="Plan mensual"
             assert page.locator("text=Próximamente incorporaremos funciones avanzadas").count()==1
-            assert page.locator(".services .textlink").count()==5
-            page.locator('[data-tab="3"]').click()
+            assert page.locator(".services .textlink").count()==6
             page.locator('.services [data-service="Catálogo digital"]').click()
             assert page.locator("#service").input_value()=="Catálogo digital"
             assert "Catálogo digital" in unquote(page.locator(".reach .fast").get_attribute("href"))
@@ -78,13 +77,27 @@ with sync_playwright() as p:
             page.locator('[data-to="0"]').click()
             page.locator('[data-step="1"]').click()
             assert "carta.html" in page.locator(".piece:visible").get_attribute("href")
+            assert page.locator(".piece").count()==4 and page.locator("[data-to]").count()==4
+            assert "Cartas digitales" in page.locator(".piece:visible .scene-category").inner_text()
+            page.locator('[data-step="1"]').click()
+            assert "catalogo.html" in page.locator(".piece:visible").get_attribute("href")
+            page.locator('[data-step="1"]').click()
+            assert "web.html" in page.locator(".piece:visible").get_attribute("href")
+            page.locator('[data-step="1"]').click()
+            assert "altura.html" in page.locator(".piece:visible").get_attribute("href")
             page.locator("#motion").click()
             assert page.locator("#motion").get_attribute("aria-pressed")=="false"
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             results.append({"engine":engine,"width":width,"passed":True})
             if width in (390,1440):
-                page.goto(base+"/index.html");page.screenshot(path=str(out/f"{engine}-{width}.png"),full_page=True,animations="disabled")
+                page.goto(base+"/index.html")
+                page.locator("#viewer").scroll_into_view_if_needed()
+                page.locator("#viewer iframe").wait_for(state="attached")
+                page.frame_locator("#viewer iframe").locator("body").wait_for()
+                page.wait_for_timeout(500)
+                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                page.screenshot(path=str(out/f"{engine}-{width}.png"),full_page=True,animations="disabled")
             page.close()
         page=browser.new_page(java_script_enabled=False,viewport={"width":390,"height":844})
         page.goto(base+"/index.html")
@@ -109,7 +122,7 @@ with sync_playwright() as p:
             page.goto(base+"/index.html")
             dialog=page.locator("#launch-dialog")
             assert dialog.is_visible(),(engine,width,"dialog")
-            assert "¡La campaña ya comenzó!" in dialog.inner_text()
+            assert "¡la campaña ya comenzó!" in dialog.text_content().lower()
             assert "Del 1 al 15" not in dialog.inner_text()
             assert "no vigente" not in dialog.inner_text()
             assert dialog.locator(".launch-card").count()==5
@@ -124,7 +137,21 @@ with sync_playwright() as p:
             page.wait_for_function("localStorage.getItem('pulfrox:launch2027:live-closed')!==null")
             page.reload()
             assert not page.locator("#launch-dialog").is_visible()
-            assert page.locator("#novedades .launch-card").count()==5
+            assert page.locator("#servicios .service-tile:has(.launch-prices)").count()==5
+            assert page.locator("#novedades").count()==1
+            assert page.locator("#real-projects").is_hidden()
+            page.locator("#servicios").scroll_into_view_if_needed()
+            page.screenshot(path=str(out/f"catalogo-{engine}-{width}.png"),animations="disabled")
+            if width in (390,1440):
+                page.locator("#viewer").scroll_into_view_if_needed()
+                page.locator("#viewer iframe").wait_for(state="attached")
+                page.frame_locator("#viewer iframe").locator("body").wait_for()
+                page.wait_for_timeout(500)
+                assert page.locator(".floating").is_visible()
+                page.screenshot(path=str(out/f"portafolio-{engine}-{width}.png"),animations="disabled")
+                page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                page.screenshot(path=str(out/f"completa-ofertas-{engine}-{width}.png"),full_page=True,animations="disabled")
+            assert page.locator("main > section").count()==7
             page.locator("#service").select_option("Página web básica")
             page.locator("#mode").select_option("Pago único")
             assert "desde S/120" in page.locator("#quote-estimate").inner_text()
@@ -142,3 +169,4 @@ with sync_playwright() as p:
 assert (ROOT/"demos/ejemplos/menu-demo.pdf").read_bytes().startswith(b"%PDF-")
 (out/"results.json").write_text(json.dumps(results,indent=2))
 print(json.dumps(results))
+

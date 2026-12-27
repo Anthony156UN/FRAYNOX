@@ -39,13 +39,12 @@
   const cards = () => offers.map(x => '<article class="launch-card"><a class="launch-card-link" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer" aria-label="Consultar '+x.name+', '+x.price+' por WhatsApp"><div class="launch-thumb launch-thumb-'+x.id+'"><img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402"></div><div class="launch-card-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+priceMarkup(x)+'<span class="launch-cta">Me interesa <span aria-hidden="true">↗</span></span></div></a></article>').join('');
   const terms = '10 cupos compartidos entre las cinco ofertas, sujetos a disponibilidad. Pago único por diseño. Hosting y dominio aparte en servicios web. Precios desde según alcance.';
   const label = '<span class="launch-kicker" style="color:#4ade80;margin-bottom:8px">¡La campaña ya comenzó!</span>';
-  const headline = '<span class="launch-kicker">Campaña de lanzamiento 2027</span><h2>¡Ofertas imperdibles!</h2>';
-  const nav = $('#nav');
-  if(nav) (nav.querySelector('a[href="#servicios"]') || nav).insertAdjacentHTML('beforebegin','<a href="#novedades">Novedades</a>');
   const hero = $('#inicio');
   if(hero) hero.insertAdjacentHTML('beforebegin','<aside class="launch-strip"><a href="#novedades">Ofertas imperdibles · Campaña 2027 <span>Ver ofertas ↗</span></a></aside>');
-  const services = $('#servicios');
-  if(services) services.insertAdjacentHTML('beforebegin','<section id="novedades" class="section shell launch-section" aria-labelledby="launch-title"><div class="launch-section-head">'+label+'<div><span class="launch-kicker">Campaña de lanzamiento 2027</span><h2 id="launch-title">¡Ofertas imperdibles!</h2><p>Soluciones digitales para emprendedores y negocios de Abancay.</p></div><button type="button" class="btn secondary launch-reopen">Ver promoción</button></div><img class="launch-banner" src="img/campana/lanzamiento-2027.webp" alt="Mascota PULFROX entre una laptop y un celular" width="2048" height="768" loading="lazy"><div class="launch-grid">'+cards()+'</div><p class="launch-terms">'+terms+'</p></section>');
+  const heading = $('#servicios .service-heading');
+  if(heading) heading.insertAdjacentHTML('afterend','<div class="service-campaign-note"><span><strong>¡La campaña ya comenzó!</strong> · Cinco ofertas, '+config.totalSlots+' cupos compartidos.</span><button type="button" class="launch-reopen linkicon">Ver promoción ↗</button></div>');
+  const note = $('#servicios .service-terms');
+  if(note)note.textContent=terms;
   document.body.insertAdjacentHTML('beforeend','<dialog id="launch-dialog" aria-labelledby="launch-dialog-title"><div class="launch-dialog-top"><div><span class="launch-kicker">Campaña de lanzamiento 2027 · 10 cupos</span><h2 id="launch-dialog-title">¡Ofertas imperdibles!</h2></div><button class="launch-close" type="button" aria-label="Cerrar promoción" autofocus>×</button></div><div class="launch-dialog-content">'+label+'<img class="launch-banner" src="img/campana/lanzamiento-2027.webp" alt="Mascota PULFROX entre una laptop y un celular" width="2048" height="768"><div class="launch-grid">'+cards()+'</div><p class="launch-terms">'+terms+'</p></div><div class="launch-dialog-footer"><button class="btn secondary launch-dismiss" type="button">Continuar explorando</button><a class="btn primary launch-all" href="#novedades">Ver todas las ofertas</a></div></dialog>');
   const dialog = $('#launch-dialog');
   const key = 'pulfrox:launch2027:live-closed';
@@ -58,21 +57,19 @@
   dialog.addEventListener('close',remember);
   document.querySelectorAll('.launch-reopen').forEach(b=>b.addEventListener('click',open));
   if(reopenRequested || (!closedRecently() && (!location.hash || location.hash==='#inicio'))) open();
-  // Maintain the existing service cards, monthly subscription and contact flow.
-  const descriptions = {
-    0:'Presentación, servicios, horarios, ubicación y contacto por WhatsApp.',
-    2:'Platos, fotos, categorías, precios, acceso QR y contacto por WhatsApp; sin pagos en línea.',
-    3:'Hasta 10 productos. Más productos o funciones se cotizan.'
-  };
-  [find('landing'),find('carta'),find('catalogo')].forEach(x=>{
-    const el=$('[data-service-card="'+x.service+'"]');if(!el)return;
-    const p=el.querySelector('p'); if(p)p.innerHTML=priceMarkup(x)+'<span class="launch-inline-note">Oferta de pago único por creación. '+descriptions[x.service]+' Hosting y dominio aparte.</span>';
-    el.querySelector('.row')?.insertAdjacentHTML('afterbegin',action(x));
-  });
-  const pdfCard=$('[data-service-card="4"]');
-  if(pdfCard){
-    pdfCard.querySelector('p').innerHTML=priceMarkup(find('menu'))+'<span class="launch-inline-note">Menú PDF individual con QR estático.</span>'+priceMarkup(find('pdf'))+'<span class="launch-inline-note">Menú + carta PDF interactivos. Pago único; adelanto y saldo a acordar.</span>';
-    pdfCard.querySelector('.row')?.insertAdjacentHTML('afterbegin',action(find('menu')).replace('Me interesa','Consultar menú PDF')+action(find('pdf')).replace('Me interesa','Consultar PDF interactivo'));
+  // Apply all five campaign prices directly to the existing catalog cards.
+  const catalogIds={menu:4,pdf:6,carta:2,landing:0,catalogo:3};
+  for (const offer of offers) {
+    const el=$('[data-service-card="'+catalogIds[offer.id]+'"]');if(!el)continue;
+    const p=el.querySelector('p');
+    if(p)p.innerHTML=priceMarkup(offer)+'<span class="launch-inline-note">'+offer.desc+' Pago único.</span>';
+    const thumb=el.querySelector('.service-thumb');
+    if(thumb){
+      thumb.classList.add('launch-thumb','launch-thumb-'+offer.id);
+      thumb.innerHTML='<img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402">';
+    }
+    const cta=el.querySelector('.btn.primary');
+    if(cta){cta.href=whatsapp(offer);cta.target='_blank';cta.rel='noopener noreferrer';cta.textContent='Me interesa ↗';cta.setAttribute('aria-label','Consultar '+offer.name+' por WhatsApp');cta.dataset.mode='Pago único';}
   }
   const tier=$('#planes .tier .tier-price');
   if(tier)tier.innerHTML=priceMarkup(find('landing'))+'<span>Oferta de pago único · Adelanto y saldo a acordar antes de contratar.</span>';

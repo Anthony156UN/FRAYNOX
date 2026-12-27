@@ -12,14 +12,27 @@ document.addEventListener('focusin',e=>{if(!one('header').contains(e.target))sho
 const media=matchMedia('(prefers-reduced-motion: reduce)'),motion=one('#motion'),exhibit=one('.exhibit'),stage=one('.stage');
 let quiet=media.matches,slide=0,active=-1;
 const pieces=all('.piece'),slides=all('[data-to]');
-function selectSlide(index){
+let lastSlideChange=Date.now();
+function selectSlide(index,announce=true){
+ lastSlideChange=Date.now();
  slide=(index+pieces.length)%pieces.length;
  pieces.forEach((p,i)=>p.hidden=i!==slide);
  slides.forEach((b,i)=>b.setAttribute('aria-pressed',i===slide));
- one('#playing').textContent=pieces[slide].getAttribute('aria-label');
+ const status=one('#playing');status.setAttribute('aria-live',announce?'polite':'off');
+ status.textContent=pieces[slide].getAttribute('aria-label');
 }
 all('[data-step]').forEach(b=>b.onclick=()=>selectSlide(slide+Number(b.dataset.step)));
 slides.forEach((b,i)=>b.onclick=()=>selectSlide(i));
+// Keep the offer and main buttons still; rotate only the product showcase.
+setInterval(()=>{
+ const rect=exhibit.getBoundingClientRect();
+ const visible=rect.bottom>0&&rect.top<innerHeight;
+ if(quiet||document.hidden||!visible||exhibit.matches(':hover')||exhibit.contains(document.activeElement)||document.querySelector('dialog[open]')){
+   lastSlideChange=Date.now();return;
+ }
+ if(Date.now()-lastSlideChange>=7000)selectSlide(slide+1,false);
+},500);
+
 exhibit.addEventListener('keydown',e=>{
  const dir=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
  if(dir){e.preventDefault();selectSlide(slide+dir);if(stage.contains(e.target))pieces[slide].focus({preventScroll:true})}
@@ -39,17 +52,7 @@ stage.addEventListener('pointermove',e=>{
  const r=stage.getBoundingClientRect();setDepth(2*(e.clientX-r.x)/r.width-1,2*(e.clientY-r.y)/r.height-1);
 });
 stage.addEventListener('pointerleave',()=>setDepth());
-const choices=all('[data-tab]'),serviceCards=all('[data-service-card]');
-function switchService(index){
- serviceCards.forEach((panel,i)=>panel.hidden=i!==index);
- choices.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})
-}
-switchService(0);
-choices.forEach((a,i)=>a.addEventListener('click',e=>{
- e.preventDefault();switchService(i);one('.choices').classList.add('chosen');
- if(location.hash!=='#servicios')history.pushState(null,'','#servicios');
- one('#servicios').scrollIntoView({block:'start'});
-}));
+const serviceCards=all('[data-service-card]');
 const projectButtons=all('[data-project]'), works=all('.work'), formats=all('[data-format]'),viewer=one('#viewer');
 let currentProject=0,phone=false,hasPreview=false;
 function resizeFrame(){
@@ -111,7 +114,7 @@ function changeSelection(s,m,plan){
  if(window.pulfroxQuoteRefresh)window.pulfroxQuoteRefresh();
  direct();
 }
-all('[data-service],[data-plan]').forEach(a=>a.addEventListener('click',()=>changeSelection(a.dataset.service||undefined,a.hasAttribute('data-mode')?a.dataset.mode:undefined,a.dataset.plan||undefined)));
+all('[data-service],[data-plan]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.pdf)one('#quote-pdf').value=a.dataset.pdf;changeSelection(a.dataset.service||undefined,a.hasAttribute('data-mode')?a.dataset.mode:undefined,a.dataset.plan||undefined)}));
 function sync(){
  const links=channels(message.value.trim()||draft(true));
  ['#send-wa','#send-gmail','#send-mail'].forEach((sel,i)=>{
@@ -134,7 +137,8 @@ const needs=[
  [['Tener una página de presentación',0],['Organizar mis productos',3],['Presentar varios servicios y proyectos',1]]
 ];
 function advise(){
- const card=serviceCards[Number(goal.value)],demo=one('.textlink',card);
+ const card=one('[data-service-card="'+Number(goal.value)+'"]'),demo=one('.textlink',card);
+ suggest.dataset.recommended=one('[data-service]',card).dataset.service;
  one('#recommend').textContent=one('h3',card).textContent;one('#reason').textContent=one('p',card).textContent;
  example.hidden=!demo;if(demo)example.href=demo.href;
 }
@@ -144,7 +148,7 @@ function showNeeds(){
 }
 type.onchange=showNeeds;goal.onchange=advise;
 one('#help').onclick=()=>{showNeeds();guide.showModal()};
-suggest.onclick=()=>{changeSelection(one('#recommend').textContent);guide.close()};
+suggest.onclick=()=>{changeSelection(suggest.dataset.recommended);guide.close()};
 all('#guide,#compose').forEach(d=>{
  one('.x',d).onclick=()=>d.close();
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
@@ -216,7 +220,7 @@ function scrollUpdate(){
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(scrollUpdate)}}
 function setMode(){
- page.classList.toggle('quiet',quiet);setDepth();
+ page.classList.toggle('quiet',quiet);lastSlideChange=Date.now();setDepth();
  motion.title=quiet?'Activar animaciones':'Pausar animaciones';
  motion.setAttribute('aria-label',motion.title);motion.setAttribute('aria-pressed',quiet);queue()
 }
@@ -263,3 +267,4 @@ window.pulfroxSummary=()=>{
 [service,mode,quoteBusiness,quotePdf,quoteCount,quoteContent,quoteDomain].forEach(el=>el.addEventListener('change',()=>{refreshPulfroxQuote();direct()}));
 form.addEventListener('reset',()=>setTimeout(()=>{selectedPlan='';refreshPulfroxQuote();direct()},0));
 refreshPulfroxQuote();
+
